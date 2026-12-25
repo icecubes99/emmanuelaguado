@@ -1,93 +1,42 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
 import nodemailer from "nodemailer"
+import { z } from "zod"
 
-export async function submitContactForm(formData: FormData) {
-    const firstName = formData.get("firstName") as string
-    const lastName = formData.get("lastName") as string
-    const email = formData.get("email") as string
-    const subject = formData.get("subject") as string
-    const message = formData.get("message") as string
+const Message = z.object({
+    name: z.string().trim().min(1).max(100),
+    email: z.string().trim().email().max(120),
+    topic: z.string().trim().max(60).default(""),
+    message: z.string().trim().min(1).max(5000),
+    website: z.string().default(""),
+})
 
-    // Keeps anything typed in the form from being read as HTML in the e-mail
-    const safe = (text: string) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
+/** Sends a message from the Contact tile to Emman's inbox. Nothing is stored. */
+export async function submitContactForm(input: Record<string, unknown>): Promise<boolean> {
+    const parsed = Message.safeParse(input)
+    if (!parsed.success) return false
+    const { name, email, topic, message, website } = parsed.data
+    if (website) return true // hidden field: only bots fill it in
 
+    const { GMAIL_USER, GMAIL_PASS } = process.env
+    if (!GMAIL_USER || !GMAIL_PASS) {
+        console.error("Contact form: GMAIL_USER and GMAIL_PASS are not set")
+        return false
+    }
+    const from = name.replace(/\s+/g, " ")
     try {
-        // Messages go to the inbox only. They used to be saved in public storage too.
-        const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: {
-                user: process.env.GMAIL_USER,
-                pass: process.env.GMAIL_PASS,
-            },
-        })
-
-        const mailOptions = {
-            from: process.env.GMAIL_USER,
-            to: process.env.GMAIL_USER, // Send to yourself
-            replyTo: email, // Allow replying directly to the user
-            subject: `Portfolio Contact: ${subject}`,
-            text: `
-Name: ${firstName} ${lastName}
-Email: ${email}
-Subject: ${subject}
-
-Message:
-${message}
-            `,
-            html: `
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f4f4f5; margin: 0; padding: 0;">
-  <div style="max-width: 600px; margin: 20px auto; background: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-    <div style="background: #18181b; color: #ffffff; padding: 24px; text-align: center;">
-      <h1 style="margin: 0; font-size: 20px; font-weight: 600;">New Portfolio Inquiry</h1>
-    </div>
-    <div style="padding: 32px;">
-      <div style="margin-bottom: 16px;">
-        <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #71717a; font-weight: 600; margin-bottom: 4px; display: block;">From</span>
-        <div style="font-size: 16px; color: #18181b; font-weight: 500;">${safe(firstName)} ${safe(lastName)}</div>
-      </div>
-      <div style="margin-bottom: 16px;">
-        <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #71717a; font-weight: 600; margin-bottom: 4px; display: block;">Email</span>
-        <div style="font-size: 16px; color: #18181b; font-weight: 500;"><a href="mailto:${safe(email)}" style="color: #2563eb; text-decoration: none;">${safe(email)}</a></div>
-      </div>
-      <div style="margin-bottom: 16px;">
-        <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #71717a; font-weight: 600; margin-bottom: 4px; display: block;">Subject</span>
-        <div style="font-size: 16px; color: #18181b; font-weight: 500;">${safe(subject)}</div>
-      </div>
-      <div style="margin-top: 24px;">
-        <span style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #71717a; font-weight: 600; margin-bottom: 4px; display: block;">Message</span>
-        <div style="background: #f4f4f5; padding: 20px; border-radius: 6px; margin-top: 8px; white-space: pre-wrap; border-left: 4px solid #18181b; color: #333;">${safe(message)}</div>
-      </div>
-    </div>
-    <div style="background: #f4f4f5; padding: 16px; text-align: center; font-size: 12px; color: #71717a; border-top: 1px solid #e4e4e7;">
-      Received via your portfolio contact form
-    </div>
-  </div>
-</body>
-</html>
-            `,
-        }
-
-        await transporter.sendMail(mailOptions)
-        console.log("Email sent successfully")
-
-        revalidatePath("/contact")
-        return {
-            success: true,
-            message: "Your message has been sent successfully!",
-        }
+        await nodemailer
+            .createTransport({ service: "gmail", auth: { user: GMAIL_USER, pass: GMAIL_PASS } })
+            .sendMail({
+                from: GMAIL_USER,
+                to: GMAIL_USER,
+                replyTo: email,
+                subject: `Portfolio: ${from}, about ${topic.replace(/\s+/g, " ") || "something"}`,
+                text: `${message}\n\nFrom: ${from}\nE-mail: ${email}`,
+            })
+        return true
     } catch (error) {
-        console.error("Error processing submission:", error)
-        return {
-            success: false,
-            message: "There was an error sending your message. Please try again.",
-        }
+        console.error("Contact form:", error)
+        return false
     }
 }

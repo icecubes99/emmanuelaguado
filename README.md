@@ -10,10 +10,10 @@
 
 Visitors land on a simple two-way choice (`/`) and pick one of two sites:
 
-- `/modern`: the clean version, with `/about`, `/projects`, `/contact` and `/socials`. Lives in `app/(modern)` and `components`.
+- `/modern`: the clean version, one screen of tiles. Lives in `app/(modern)` and `board`. Edit `board/content.js` to change what it says. The old addresses (`/about`, `/projects`, `/contact`, `/socials`) open the matching tile.
 - `/retro`: the old-internet version. Lives in `app/(retro)` and `homepage`. Edit `homepage/content.js` to change what it says.
 
-The choice page is plain HTML and CSS in `chooser/html.ts`. The weather in `/retro` comes from Open-Meteo. The contact form and the guestbook send e-mail, and need `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
+The choice page is plain HTML and CSS in `chooser/html.ts`. The weather comes from Open-Meteo, and the GitHub activity in `/modern` from github-contributions-api.jogruber.de. The contact form and the guestbook send e-mail, and need `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
 
 Run it with `npm run dev`, then open http://localhost:3000.
 

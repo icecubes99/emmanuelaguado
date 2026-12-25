@@ -1,17 +1,8 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Archivo } from "next/font/google"
 import "./globals.css"
-import { Toaster } from "@/components/ui/toaster"
 
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-})
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-})
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] })
 
 export const metadata: Metadata = {
     title: {
@@ -19,7 +10,7 @@ export const metadata: Metadata = {
         template: "%s | Emmanuel Aguado",
     },
     description:
-        "Portfolio and personal website of Emmanuel Aguado, a versatile Software Developer currently open for work and eager to contribute to new projects and opportunities.",
+        "Emmanuel Aguado is a Software Developer at Ingenuity and one of the lead developers of PickleHub. Projects, work and contact on one screen. Open to freelance.",
     keywords: [
         "Emmanuel Aguado",
         "Software Developer",
@@ -35,17 +26,17 @@ export const metadata: Metadata = {
     },
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://emmanuelaguado.dev"),
     alternates: {
-        canonical: "/",
+        canonical: "/modern",
     },
     openGraph: {
         title: "Emmanuel Aguado | Software Developer",
         description:
-            "Portfolio and personal website of Emmanuel Aguado, a versatile Software Developer currently open for work and eager to contribute to new projects and opportunities.",
-        url: "/",
+            "Emmanuel Aguado is a Software Developer at Ingenuity and one of the lead developers of PickleHub. Projects, work and contact on one screen. Open to freelance.",
+        url: "/modern",
         siteName: "Emmanuel Aguado",
         images: [
             {
-                url: "/metadata.png",
+                url: "/og-modern.png",
                 width: 1200,
                 height: 630,
                 alt: "Emmanuel Aguado",
@@ -58,8 +49,8 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Emmanuel Aguado | Software Developer",
         description:
-            "Portfolio and personal website of Emmanuel Aguado, a versatile Software Developer currently open for work and eager to contribute to new projects and opportunities.",
-        images: ["/metadata.png"],
+            "Emmanuel Aguado is a Software Developer at Ingenuity and one of the lead developers of PickleHub. Projects, work and contact on one screen. Open to freelance.",
+        images: ["/og-modern.png"],
     },
 }
 
@@ -79,12 +70,11 @@ export default function RootLayout({
 
     return (
         <html lang="en">
-            <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+            <body className={archivo.variable}>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
-                <Toaster />
                 {children}
             </body>
         </html>

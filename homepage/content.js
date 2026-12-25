@@ -33,6 +33,24 @@ export const PROJECTS = [
         l: [["Visit PickleHub", "https://picklehub.ph/"]],
     },
     {
+        id: "golfonline",
+        n: "GolfOnline",
+        s: "Golf tournament platform",
+        y: 2025,
+        c: "#1a424c",
+        h: "GolfOnline ran golf tournaments, scores and all",
+        d: "A platform for running golf tournaments, made at Ingenuity. I led its frontend as an intern, then kept working on it as a developer. It has since been discontinued.",
+        f: [
+            "Live scoring and leaderboards",
+            "Flights and tee times",
+            "Online registration and payment",
+            "QR code check-in",
+        ],
+        t: ["Next.js", "Material UI"],
+        i: ["golf1", "golf2", "golf3", "golf4"],
+        l: [["See the site", "https://golfonline.ph/"]],
+    },
+    {
         id: "samahan",
         n: "SAMAHAN On The Move",
         s: "Student government website",
@@ -69,10 +87,7 @@ export const PROJECTS = [
         f: ["User roles and permissions", "Automatic payroll calculation", "Dark mode"],
         t: ["Next.js 14", "TypeScript", "Supabase", "Tailwind CSS"],
         i: ["ems1", "ems2", "ems3"],
-        l: [
-            ["Open it", "https://ems-v2.vercel.app/"],
-            ["Code", "https://github.com/icecubes99/ems-v2"],
-        ],
+        l: [["Code", "https://github.com/icecubes99/ems-v2"]],
     },
     {
         id: "block",
@@ -135,21 +150,29 @@ export const JOBS = [
         ],
     },
     {
+        h: "Front-end Developer at SN Clean, London (remote)",
+        w: "Mar to Oct 2026",
+        d: [
+            "Built a company dashboard, from database to frontend",
+            "Worked on a tool for finding new leads",
+        ],
+    },
+    {
         h: "Frontend intern at Ingenuity Software",
         w: "Apr to Jun 2025",
         d: [
-            "Built interfaces with Next.js and Material UI",
+            "Led the frontend of GolfOnline with Next.js and Material UI",
             "Turned Figma designs into responsive components",
         ],
     },
     {
         h: "Fullstack Developer at SAMAHAN Systems Development",
-        w: "Feb 2025 to 2026",
+        w: "Feb 2025 to Jun 2026",
         d: ["Built and maintained web apps with React and Node.js"],
     },
     {
         h: "Fullstack Developer at Quicksort Startup",
-        w: "Feb to Jun 2024",
+        w: "Jan to Jun 2024",
         d: [
             "Built interfaces with Next.js and Tailwind CSS",
             "Designed PostgreSQL schemas with Prisma",
@@ -220,6 +243,7 @@ export const NEWS = [
     ["Tetris: 40 Lines, Blitz and Zen", "tetris"],
 ]
 export const NEWLOG = [
+    ["12/26", "GolfOnline added", "golfonline"],
     ["12/25", "My real details are in", "profile"],
     ["12/25", "TV guide has real shows", "tv"],
     ["12/25", "Fake ads department opened", "ads"],

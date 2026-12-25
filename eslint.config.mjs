@@ -13,7 +13,7 @@ const eslintConfig = [
     ...compat.extends("next/core-web-vitals", "next/typescript"),
     {
         // Plain browser code with short one-line conditions
-        files: ["homepage/**/*.js"],
+        files: ["homepage/**/*.js", "board/**/*.js"],
         rules: { "@typescript-eslint/no-unused-expressions": "off" },
     },
 ]

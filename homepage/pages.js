@@ -40,6 +40,7 @@ export const ico = (h, s, t, x = "") => `<a href="${h}" ${x}>${PX.s(s)}${t}</a>`
     }
 const HP = PROJECTS.filter((p) => !HIDE.includes(p.id))
 const FT = {
+    golfonline: "golf1",
     picklehub: "pkh1",
     samahan: "sam2",
     subviz: "sub1",
@@ -279,7 +280,7 @@ export const PG = {
 ${box("p", "Words of the day", `<div class="in dy">${WORDS.map((w) => `<p><b>${w[0]}</b><br>${w[1]}</p>`).join("")}</div>`)}
 <section class="bx o" data-b="buttons"><h2>Link buttons</h2><div class="kk" style="padding:0 0 6px">${["ice", "gst", "mail", "dune", "lol", "osu", "fra", "kan", "rad", "pkb"].map((k) => im("k_" + k, 88, 31)).join("")}</div></section>${box("", "FAQ", `<div class="in dy">${FAQ.map((w) => `<p><b>Q. ${w[0]}</b><br>A. ${w[1]}</p>`).join("")}</div>`)}${ad("ads", "v_win", 120, 300, "Fake ad: you are visitor one million")}</div>
 <div class="col"><div class="wel">${im("welcome", 430, 58, "Welcome to my homepage!!")}<span>Last updated<br><b>2026/12/25</b> <i class="nw">NEW!</i></span></div>
-<div class="bn" data-b="b1">${ad("picklehub", "w_pkh", 468, 60, "PickleHub, still running")}${ad("guestbook", "h_gst", 234, 60, "Sign my guestbook")}${ad("ems", "h_ems", 234, 60, "KII EMS")}${ad("samahan", "h_sam", 234, 60, "SAMAHAN")}${ad("block", "h_blk", 234, 60, "Block Diary")}${ad("catalogue", "w_open", 468, 60, "7 projects now open")}${ad("tetris", "h_tet", 234, 60, "Play Tetris")}</div>
+<div class="bn" data-b="b1">${ad("picklehub", "w_pkh", 468, 60, "PickleHub, still running")}${ad("guestbook", "h_gst", 234, 60, "Sign my guestbook")}${ad("ems", "h_ems", 234, 60, "KII EMS")}${ad("samahan", "h_sam", 234, 60, "SAMAHAN")}${ad("block", "h_blk", 234, 60, "Block Diary")}${ad("catalogue", "w_open", 468, 60, "8 projects now open")}${ad("tetris", "h_tet", 234, 60, "Play Tetris")}</div>
 <section class="bx r" data-b="tabs"><div class="tb" role="tablist" id="tb">${Object.keys(T)
         .map((t) => `<button role="tab" data-t="${t}">${t}</button>`)
         .join("")}</div><div class="ns" id="ns"></div></section>
@@ -344,10 +345,10 @@ ${box("g", "Guestbook", `<p class="in"><a href="#guestbook">Leave me a private m
             ["samahan", "sam2", 3, 6, "Official site"],
             ["block", "bd1", 4, 4, "Mobile app design"],
             ["thap", "thap1", 3, 4, "Cooking blog"],
-            ["T", "7 PROJECTS", 2, 2, "#ffe100", "#e60012"],
+            ["T", `${PROJECTS.length} PROJECTS`, 2, 2, "#ffe100", "#e60012"],
             ["kii", "kii1", 3, 4, "Landing page"],
             ["subviz", "sub3", 2, 3, "Edit view"],
-            ["ems", "ems2", 2, 3, "Gallery"],
+            ["golfonline", "golf1", 2, 3, "Live scores"],
             ["T", "React! Next.js! TypeScript!", 2, 2, "#00008b", "#ffe100"],
             ["samahan", "sam3", 2, 4, "Info portal"],
             ["block", "bd2", 3, 3, "All screens"],
