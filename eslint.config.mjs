@@ -13,8 +13,13 @@ const eslintConfig = [
     ...compat.extends("next/core-web-vitals", "next/typescript"),
     {
         // Plain browser code with short one-line conditions
-        files: ["homepage/**/*.js", "board/**/*.js"],
+        files: ["homepage/**/*.js"],
         rules: { "@typescript-eslint/no-unused-expressions": "off" },
+    },
+    {
+        // The pictures are already sized and compressed by hand
+        files: ["components/**/*.tsx"],
+        rules: { "@next/next/no-img-element": "off" },
     },
 ]
 

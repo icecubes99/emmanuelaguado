@@ -1,0 +1,56 @@
+/* school: a staircase of years */
+.school-card {
+    padding: 0;
+    overflow: hidden;
+}
+.school-info {
+    padding: calc(var(--u) * 0.17) calc(var(--u) * 0.19);
+    width: 61%;
+    display: grid;
+    gap: calc(var(--u) * 0.14);
+}
+.year-title {
+    font-weight: 250;
+    font-size: calc(var(--u) * 0.36);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    animation: in 0.35s;
+}
+.school-card h2 {
+    font-size: max(17px, calc(var(--u) * 0.13));
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+.school-year ul {
+    list-style: none;
+    margin: calc(var(--u) * 0.1) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    font-size: clamp(15px, calc(var(--u) * 0.108), 21px);
+    line-height: 1.35;
+}
+.stairs {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    pointer-events: none;
+}
+.card .stairs button {
+    pointer-events: auto;
+    flex: 1;
+    height: calc(16% + var(--i) * 15%);
+    padding: calc(var(--u) * 0.09);
+    border: 0;
+    align-items: flex-start;
+    font-weight: 300;
+    font-size: calc(var(--u) * 0.17);
+    letter-spacing: -0.03em;
+    background: color-mix(in srgb, var(--a), #fff calc(8% + var(--i) * 6%));
+    transition: background 0.25s;
+}
+.card .stairs button:hover,
+.card .stairs button[aria-pressed="true"] {
+    background: #fff;
+}

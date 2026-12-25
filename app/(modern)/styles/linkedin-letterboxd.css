@@ -1,0 +1,56 @@
+/* linkedin and films */
+.card.linkedin-card .pictures img {
+    object-position: 44% 30%;
+}
+.projector {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    margin: 0 calc(var(--u) * -0.19) calc(var(--u) * -0.17);
+}
+.projector i {
+    position: absolute;
+    inset: -60% 0 45%;
+    background: linear-gradient(#fff9, #fff2);
+    clip-path: polygon(91% 0, 94% 0, 94% 100%, 6% 100%);
+    animation: fl 5s infinite;
+    pointer-events: none;
+}
+@keyframes fl {
+    0%,
+    100%,
+    42%,
+    46%,
+    71% {
+        opacity: 1;
+    }
+    44%,
+    70% {
+        opacity: 0.8;
+    }
+}
+.projector-screen {
+    position: absolute;
+    inset: 55% 6% calc(var(--u) * 0.17);
+    inset-block-start: 55%;
+    background: #fff;
+    color: var(--a);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--u) * 0.1) calc(var(--u) * 0.13);
+}
+.projector-screen b {
+    font-weight: 200;
+    font-size: calc(var(--u) * 0.7);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+}
+.projector-screen small {
+    font-size: 15px;
+}
+.projector-screen:hover small {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}

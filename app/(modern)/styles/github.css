@@ -1,0 +1,88 @@
+/* github: squares to paint */
+.painting-frame {
+    flex: 1;
+    min-height: 0;
+    container-type: size;
+    display: grid;
+    align-content: center;
+}
+.painting {
+    width: min(100cqw, calc(100cqh * 19 / 9));
+    display: grid;
+    grid-template-columns: repeat(19, 1fr);
+    gap: clamp(2px, calc(var(--u) * 0.025), 6px);
+    touch-action: pan-y;
+    cursor: crosshair;
+}
+.painting i {
+    aspect-ratio: 1;
+    background: color-mix(in srgb, #fff calc(6% + var(--shade) * 5%), transparent);
+    transition: background 0.2s;
+}
+.painting i.painted {
+    background: #fff;
+}
+.painting i:hover {
+    outline: 1px solid #fff;
+}
+.tile:not(.full) .activity,
+.painting .wide-only {
+    display: none;
+}
+@media (min-width: 761px) {
+    .full .painting {
+        width: min(100cqw, calc(100cqh * 30 / 9));
+        grid-template-columns: repeat(30, 1fr);
+    }
+    .full .painting .wide-only {
+        display: block;
+    }
+}
+.activity {
+    display: flex;
+    gap: var(--g);
+    --g: clamp(2px, 0.25vw, 5px);
+}
+.activity-strip {
+    flex: var(--weeks) 1 calc((var(--weeks) - 1) * var(--g));
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), 1fr);
+    gap: var(--g);
+}
+.activity-strip small {
+    grid-row: 1;
+    width: 0;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.activity-strip i {
+    aspect-ratio: 1;
+    background: #ffffff14;
+}
+.activity-strip .level-1 {
+    background: #ffffff3d;
+}
+.activity-strip .level-2 {
+    background: #ffffff75;
+}
+.activity-strip .level-3 {
+    background: #ffffffb3;
+}
+.activity-strip .level-4 {
+    background: #fff;
+}
+.github-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.github-footer p {
+    margin: 0;
+    font-weight: 300;
+    font-size: calc(var(--u) * 0.25);
+    line-height: 1;
+    letter-spacing: -0.035em;
+}

@@ -1,4 +1,5 @@
-import Board from "@/board/board-view"
+import Board from "@/components/board"
+import PlainVersion from "@/components/plain-version"
 import type { Metadata } from "next"
 import { preload } from "react-dom"
 
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 
 export default function Home() {
     preload("/board/me.webp", { as: "image", fetchPriority: "high" })
-    return <Board />
+    return (
+        <Board>
+            <PlainVersion />
+        </Board>
+    )
 }

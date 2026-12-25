@@ -1,0 +1,27 @@
+.resume-card .pictures {
+    position: relative;
+}
+.resume-card p {
+    text-wrap: balance;
+}
+.open .resume-card .pictures img {
+    position: absolute;
+    left: 0;
+    top: calc(var(--u) * 0.2);
+    width: calc(var(--u) * 3.4);
+    height: auto;
+    object-fit: fill;
+    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.open .resume-card .pictures img:hover {
+    transform: translateY(calc(var(--u) * -0.06));
+}
+.full .side-picture.resume-card .pictures {
+    overflow: auto;
+}
+.full .side-picture.resume-card .pictures img {
+    position: static;
+    width: 100%;
+    height: auto;
+    transform: none;
+}

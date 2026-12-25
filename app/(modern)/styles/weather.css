@@ -1,0 +1,57 @@
+/* weather: one drawing per kind of day */
+.weather-card {
+    padding-bottom: 0;
+    overflow: hidden;
+}
+.weather-drawing {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.weather-drawing svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: in 0.5s;
+}
+.raindrop {
+    animation: rn 2.4s linear infinite;
+}
+@keyframes rn {
+    to {
+        transform: translate(-130px, 430px);
+    }
+}
+.weather-card .heading,
+.weather-text,
+.weather-days {
+    position: relative;
+}
+.weather-text {
+    margin-top: auto;
+}
+.weather-text p {
+    margin-top: calc(var(--u) * 0.12);
+}
+.weather-text .big-text {
+    font-size: calc(var(--u) * 1.25);
+}
+.weather-days {
+    display: flex;
+    margin: 0 calc(var(--u) * -0.19);
+    background: var(--a);
+}
+.card .weather-days button {
+    flex: 1;
+    border: 0;
+    border-top: 1px solid #ffffff80;
+    min-height: max(52px, calc(var(--u) * 0.42));
+    padding: 0 calc(var(--u) * 0.1);
+    justify-content: space-between;
+}
+.weather-days button + button {
+    border-left: 1px solid #ffffff80 !important;
+}
+.weather-days small {
+    font-size: inherit;
+}

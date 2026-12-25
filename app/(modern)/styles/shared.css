@@ -1,0 +1,92 @@
+.big-text {
+    font-weight: 200;
+    font-size: calc(var(--u) * 1.05);
+    line-height: 0.85;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+}
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+    .full .picture-card {
+        display: block;
+        overflow: auto;
+    }
+    .full .info {
+        overflow: visible;
+    }
+    .full .pictures {
+        overflow: visible;
+    }
+    .full .summary ul {
+        display: grid;
+    }
+}
+@media (max-width: 760px) {
+    .activity {
+        flex-direction: column;
+        gap: 12px;
+        --g: 2px;
+    }
+    .activity-strip {
+        flex: none;
+        grid-template-columns: repeat(27, 1fr);
+    }
+}
+@media (max-width: 560px) {
+    .tile:not(.full) .project-row {
+        --s: 38px;
+    }
+    .tile:not(.full) .school-info {
+        width: 72%;
+    }
+    .tile:not(.full) .stairs button {
+        height: calc(13% + var(--i) * 10%);
+    }
+    .tile:not(.full) .job ul {
+        display: none;
+    }
+    .project-row small:first-of-type {
+        visibility: hidden;
+    }
+    .summary {
+        grid-template-columns: 1fr;
+    }
+    .summary ul {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tile,
+    body,
+    .face img,
+    .card .project-row,
+    .card .send,
+    .send span::after,
+    .sky i {
+        transition: none;
+    }
+    .face > *,
+    .card,
+    .projector i,
+    .raindrop {
+        animation: none;
+    }
+}
+
+.honeypot {
+    display: none;
+}
+/* The plain version, for search engines and browsers without JavaScript */
+.plain {
+    max-width: 60ch;
+    margin: auto;
+    padding: 24px;
+}
+@media (scripting: enabled) {
+    .plain {
+        display: none;
+    }
+}
+/* A tile's heading takes focus when the tile opens, for screen readers */
+.card h2:focus-visible {
+    outline: 0;
+}

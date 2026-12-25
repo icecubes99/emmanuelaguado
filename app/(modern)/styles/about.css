@@ -1,0 +1,81 @@
+.about-card.card {
+    padding-right: 0;
+    padding-bottom: 0;
+}
+.about-card h2 {
+    font-size: calc(var(--u) * 0.45);
+    white-space: nowrap;
+}
+.about-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: calc(var(--u) * 0.15);
+    margin-top: calc(var(--u) * 0.17);
+}
+.bio {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: calc(var(--u) * 0.19);
+}
+.about-card .actions button {
+    white-space: nowrap;
+}
+.about-card .actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+.open .about-card .pictures {
+    flex: none;
+    height: 100%;
+    aspect-ratio: 3/4;
+    max-width: calc(100% - 186px);
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+.open .about-card .pictures img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+    .full .about-card h2 {
+        font-size: calc(var(--u) * 0.62);
+    }
+    .full .about-body {
+        margin-top: 0;
+    }
+    .full .bio {
+        max-width: calc(var(--u) * 2.6);
+    }
+}
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+    .full .about-body {
+        flex-direction: column;
+    }
+    .full .bio {
+        flex: none;
+    }
+    .full.open .about-card .pictures {
+        height: auto;
+        flex: 1;
+        aspect-ratio: auto;
+        max-width: none;
+        margin-left: calc(var(--u) * -0.19);
+    }
+}
+@media (max-width: 479px) {
+    .open:not(.full) .about-card :is(.bio span, .actions button:first-child) {
+        display: none;
+    }
+    .open:not(.full) .about-card .pictures {
+        max-width: 62%;
+    }
+}

@@ -1,0 +1,108 @@
+/* work: the chosen job on top, every job on a timeline below */
+.job {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: calc(var(--u) * 0.2);
+    align-items: start;
+}
+.job > * {
+    animation: in 0.35s;
+}
+.job .big-text {
+    min-width: 1.45em;
+    font-size: calc(var(--u) * 1.05);
+}
+.job .big-text small {
+    display: block;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.3;
+    margin-top: 0.7em;
+}
+.job h3 {
+    font-weight: 300;
+    font-size: calc(var(--u) * 0.2);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin: 0 0 6px;
+}
+.job ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 4px;
+}
+.card .job .text-link,
+.card .school-year .text-link {
+    display: inline;
+    color: inherit;
+    border: 0;
+    min-height: 0;
+    padding: 0;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+.card .job .text-link:hover,
+.card .school-year .text-link:hover {
+    background: none;
+    color: #fff;
+    text-decoration-thickness: 2px;
+}
+.full .timeline button {
+    min-height: max(44px, calc(var(--u) * 0.36));
+}
+.timeline {
+    position: relative;
+    display: grid;
+    padding-top: 24px;
+}
+.timeline-years i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #ffffff4d;
+    padding-left: 6px;
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1;
+}
+.card .timeline button {
+    position: relative;
+    border: 0;
+    padding: 0;
+    min-height: max(34px, calc(var(--u) * 0.265));
+    background: none;
+    color: #fff;
+    font-size: 15px;
+}
+.timeline b {
+    position: absolute;
+    left: var(--left);
+    width: var(--width);
+    inset-block: 3px;
+    background: #ffffff3d;
+    transition: background 0.25s;
+}
+.timeline span {
+    position: absolute;
+    left: calc(var(--left) + 10px);
+    white-space: nowrap;
+}
+.timeline .short span {
+    left: calc(var(--left) + var(--width) + 10px);
+}
+.timeline button:hover b {
+    background: #ffffff66;
+}
+.card .timeline button[aria-pressed="true"] b {
+    background: #fff;
+}
+.card .timeline button[aria-pressed="true"]:not(.short) span {
+    color: var(--a);
+}

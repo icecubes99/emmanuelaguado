@@ -1,0 +1,283 @@
+/* The board: one screen of tiles. --a is the board's colour, --u is the height of one tile. */
+
+@property --a {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #141a26;
+}
+:root {
+    color-scheme: light;
+}
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+html,
+body {
+    margin: 0;
+    height: 100%;
+}
+body {
+    font:
+        16px/1.4 var(--font-archivo),
+        Helvetica,
+        Arial,
+        sans-serif;
+    --a: #141a26;
+    transition: --a 0.7s;
+    background: color-mix(in srgb, var(--a) 11%, #edeff2);
+    color: color-mix(in srgb, var(--a) 38%, #05070c);
+}
+#board {
+    position: relative;
+    margin: auto;
+    overflow: hidden;
+}
+.tile {
+    position: absolute;
+    overflow: hidden;
+    background: #fff;
+    transition:
+        left 0.62s cubic-bezier(0.3, 0.9, 0.25, 1),
+        top 0.62s cubic-bezier(0.3, 0.9, 0.25, 1),
+        width 0.62s cubic-bezier(0.3, 0.9, 0.25, 1),
+        height 0.62s cubic-bezier(0.3, 0.9, 0.25, 1),
+        opacity 0.25s;
+    transition-delay: var(--d, 0ms), var(--d, 0ms), var(--d, 0ms), var(--d, 0ms), 0s;
+}
+.still .tile {
+    transition: none;
+}
+.tile.small {
+    background: color-mix(in srgb, var(--a) 25%, #fff);
+}
+.tile.related {
+    background: color-mix(in srgb, var(--a) 42%, #fff);
+}
+.tile.related:has(.face img) {
+    background: color-mix(in srgb, var(--a) 20%, #fff);
+}
+.tile.open {
+    background: var(--a);
+    color: #fff;
+    z-index: 3;
+}
+.tile.dim {
+    opacity: 0.28;
+}
+.face {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0;
+}
+.face > b,
+.face > i {
+    position: absolute;
+    left: calc(var(--u) * 0.09);
+    right: calc(var(--u) * 0.06);
+    font-style: normal;
+}
+.face > b {
+    top: calc(var(--u) * 0.07);
+    font-weight: 300;
+    font-size: calc(var(--u) * 0.17);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+.related .face > b,
+.small .face > b {
+    font-size: calc(var(--u) * 0.155);
+}
+.face > i {
+    bottom: calc(var(--u) * 0.07);
+    font-size: max(13px, calc(var(--u) * 0.088));
+    line-height: 1.2;
+}
+.face img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: grayscale(1) contrast(1.05);
+    mix-blend-mode: multiply;
+    transition: filter 0.3s;
+}
+.face img ~ i {
+    left: 0;
+    right: auto;
+    bottom: 0;
+    max-width: 94%;
+    background: #fff;
+    padding: calc(var(--u) * 0.045) calc(var(--u) * 0.09);
+}
+.related .face img ~ i {
+    background: color-mix(in srgb, var(--a) 42%, #fff);
+}
+.face img ~ i small {
+    display: block;
+    font-size: max(13px, calc(var(--u) * 0.08));
+}
+.face:hover:not(:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--a);
+}
+.face:hover img {
+    filter: none;
+    mix-blend-mode: normal;
+}
+:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: -3px;
+}
+.open :focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+}
+.open .face,
+.card {
+    display: none;
+}
+.open .card {
+    display: flex;
+}
+.face > * {
+    animation: in 0.4s both;
+}
+.card {
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    overflow: auto;
+    padding: calc(var(--u) * 0.17) calc(var(--u) * 0.19);
+    animation: in 0.45s 0.22s both;
+    gap: calc(var(--u) * 0.11);
+}
+@keyframes in {
+    from {
+        opacity: 0;
+    }
+}
+h1,
+h2 {
+    font-weight: 250;
+    font-size: clamp(30px, calc(var(--u) * 0.33), 68px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin: 0;
+    outline: 0;
+}
+.card p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: clamp(15px, calc(var(--u) * 0.108), 21px);
+    line-height: 1.38;
+}
+.card a.card-link,
+.card button {
+    font: inherit;
+    font-size: 15px;
+    color: #fff;
+    background: none;
+    border: 1.5px solid #fff;
+    min-height: 44px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.card a.card-link:hover,
+.card button:hover,
+.card button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--a);
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.actions span {
+    display: flex;
+    margin-left: auto;
+}
+.actions span button {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    margin-left: -1.5px;
+}
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+.card .heading button {
+    flex: none;
+    font-size: 14px;
+    padding: 0 13px;
+}
+.full-only {
+    display: none;
+}
+.open .card {
+    cursor: zoom-in;
+}
+/* this button is only for keyboards: hidden until it has focus */
+.open .heading button:not(:focus-visible) {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.full .card {
+    cursor: zoom-out;
+}
+.open .pictures img {
+    cursor: zoom-in;
+}
+.open .pictures img:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+}
+.picture-zoom {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: var(--a);
+    cursor: zoom-out;
+    overflow: hidden;
+}
+.picture-zoom:focus {
+    outline: 0;
+}
+.picture-zoom::backdrop {
+    background: none;
+}
+.picture-zoom img {
+    position: absolute;
+    display: block;
+    object-fit: cover;
+}
+.card form {
+    cursor: auto;
+}

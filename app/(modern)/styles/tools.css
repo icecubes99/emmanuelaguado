@@ -1,0 +1,57 @@
+/* tools: words sized by use */
+.skills {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+    align-items: baseline;
+    gap: 0 calc(var(--u) * 0.13);
+    min-height: 0;
+}
+.card .skills button {
+    border: 0;
+    padding: 2px 0;
+    min-height: 24px;
+    font-weight: calc(420 - var(--uses) * 45);
+    font-size: max(16px, calc(var(--u) * (0.125 + var(--uses) * 0.068)));
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    transition: opacity 0.2s;
+}
+.full .skills button {
+    font-size: max(22px, calc(var(--u) * (0.17 + var(--uses) * 0.115)));
+}
+.card .skills:hover button:not(:hover) {
+    opacity: 0.45;
+}
+.card .skills button:hover {
+    background: none;
+    color: #fff;
+}
+.card .skills button[aria-pressed="true"] {
+    background: none;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+    opacity: 1;
+}
+.skill-uses {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    align-items: center;
+    align-content: flex-start;
+    min-height: 96px;
+    border-top: 1px solid #ffffff66;
+    padding-top: 8px;
+}
+.skill-uses p:first-child:not(:last-child) {
+    margin-right: 6px;
+    font-weight: 600;
+}
+.card .skill-uses button {
+    padding: 0 12px;
+    min-height: 40px;
+}
