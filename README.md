@@ -8,16 +8,16 @@
 
 ## 🖥️ About this version
 
-A personal homepage that looks like the old internet: frames, blinking banners, a bitmap font and a playable Tetris.
+Visitors land on a split portrait (`/`) and pick one of two sites:
 
-- `homepage/content.js`: everything the site says. Start here to change projects, jobs, films or jokes.
-- `homepage/pages.js`: the pages. `app.js` runs them, `game.js` and `engine.js` are the game, `pixels.js` draws the icons.
-- `app/api/weather`: the live forecast, from Open-Meteo.
-- `app/actions/sign-guestbook.ts`: e-mails guestbook notes. Needs `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
+- `/modern`: the clean version, with `/about`, `/projects`, `/contact` and `/socials`. Lives in `app/(modern)` and `components`.
+- `/retro`: the old-internet version. Lives in `app/(retro)` and `homepage`. Edit `homepage/content.js` to change what it says.
+
+The choice page is plain HTML and CSS in `chooser/html.ts`. The weather in `/retro` comes from Open-Meteo. The contact form and the guestbook send e-mail, and need `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
 
 Run it with `npm run dev`, then open http://localhost:3000.
 
-The previous design is kept on the `old-portfolio` branch: `git switch old-portfolio`.
+The site as it was before this change is kept on the `old-portfolio` branch: `git switch old-portfolio`.
 
 ## 📝 Note
 

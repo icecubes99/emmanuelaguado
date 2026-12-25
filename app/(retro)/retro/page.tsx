@@ -1,5 +1,10 @@
 import Homepage from "@/homepage/homepage"
 import { PG, SHELL } from "@/homepage/pages"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+    alternates: { canonical: "/retro" },
+}
 
 // The page is plain HTML that homepage/app.js keeps up to date, so React leaves it alone.
 const html = (markup: string) => ({
@@ -24,7 +29,7 @@ export default function Home() {
                     Text size: <button data-z="1">Small</button>{" "}
                     <button data-z="1.25">Large</button>
                 </span>
-                <a href="#mail">Open for freelance work!</a>
+                <a href="/modern">Switch to the modern site</a>
             </div>
             <header>
                 <nav className="ic" id="i1" aria-label="Pages" {...html(SHELL.i1())} />
