@@ -1,6 +1,7 @@
 // Every page as a function that returns HTML. No browser code here, so the server can draw the first page.
 import {
     LINKS,
+    CERTIFICATES,
     PROJECTS,
     JOBS,
     LB,
@@ -18,6 +19,7 @@ import {
     WORDS,
     FAQ,
 } from "./content"
+import { schoolYears } from "@/lib/school"
 import { PX } from "./pixels"
 import { GM } from "./game"
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";"),
@@ -53,6 +55,7 @@ const MENU = [
     ["top", "Top page", "#ff7a7a"],
     ["profile", "Profile", "#22cc22"],
     ["work", "Work history", "#22cccc"],
+    ["school", "School", "#e0a000"],
     ["catalogue", "All projects", "#1f6fd0"],
     ["films", "Films", "#3a22d0"],
     ["games", "Games", "#7a1fd0"],
@@ -72,9 +75,9 @@ export const SHELL = {
         ico("#tetris", "tet", "Tetris") +
         ico("#guestbook", "heart", "Guestbook"),
     i2: () =>
-        ico(LINKS[0][1], "medal", "Résumé", X) +
-        ico(LINKS[1][1], "pc", "GitHub", X) +
-        ico(LINKS[4][1], "film", "Films", X) +
+        ico(LINKS.resume[1], "medal", "Résumé", X) +
+        ico(LINKS.github[1], "pc", "GitHub", X) +
+        ico(LINKS.letterboxd[1], "film", "Films", X) +
         ico("#mail", "mail", "E-mail"),
     left: () =>
         `<ul>${MENU.map((m) => `<li style="--c:${m[2]}"><a href="#${m[0]}">${m[1]}</a></li>`).join("")}</ul><hr><div class="cnt">Your visits<br><b>00000</b></div><div class="kk">${["next", "react", "ts", "pkb", "cum", "lol", "osu", "rad"].map((k) => im("k_" + k, 88, 31)).join("")}</div>`,
@@ -144,7 +147,11 @@ const CATS = [
         "folder",
         "Work",
         "#work",
-        li(["Ingenuity", "SAMAHAN SysDev", "Quicksort"].map((t) => `<a href="#work">${t}</a>`)),
+        li(
+            ["Ingenuity", "SN Clean", "SAMAHAN SysDev", "Quicksort"].map(
+                (t) => `<a href="#work">${t}</a>`
+            )
+        ),
     ],
     [
         "floppy",
@@ -161,20 +168,20 @@ const CATS = [
     [
         "cap",
         "School",
-        "#profile",
-        '<a href="#profile">BS Computer Science</a>, <a href="#profile">Cum laude</a>',
+        "#school",
+        '<a href="#school">BS Computer Science</a>, <a href="#school">Cum laude</a>',
     ],
     [
         "medal",
         "Certificates",
-        "#profile",
-        '<a href="#profile">CCNA intro</a>, <a href="#profile">Cybersecurity</a>',
+        "#school",
+        '<a href="#school">CCNA intro</a>, <a href="#school">Cybersecurity</a>',
     ],
     [
         "mail",
         "Contact",
         "#mail",
-        `<a href="#mail">E-mail</a>, <a href="${LINKS[2][1]}" ${X}>LinkedIn</a>, <a href="${LINKS[3][1]}" ${X}>Behance</a>`,
+        `<a href="#mail">E-mail</a>, <a href="${LINKS.linkedin[1]}" ${X}>LinkedIn</a>`,
     ],
     [
         "block",
@@ -261,12 +268,23 @@ const sh = [
     ["ems", "ems2"],
     ["block", "bd2"],
     ["samahan", "sam3"],
-    ["picklehub", "pkh2"],
+    ["picklehub", "pkb1"],
     ["subviz", "sub3"],
-    ["picklehub", "pkh3"],
+    ["picklehub", "pkb2"],
     ["subviz", "sub2"],
     ["block", "bd3"],
 ]
+// school years are written for the modern site: its links look like [SubViz](#subviz)
+const RETRO_ID = { "kii-ems": "ems", "block-diary": "block" },
+    plain = (t) => t.replaceAll("’", "'"),
+    linked = (t) =>
+        plain(t)
+            .replace(/\[([^\]]+)\]\(#([^)]+)\)/g, (_, n, id) => pj(RETRO_ID[id] ?? id, n))
+            .replace(/\[([^\]]+)\]\((http[^)]+)\)/g, `<a href="$2" ${X}>$1</a>`)
+const HONOURS = "Dean's List six times, President's List twice."
+const certificates = CERTIFICATES.map((c) => `<a ${X} href="${c[1]}">${c[0]}</a> (${c[2]})`).join(
+    "<br>"
+)
 export const PG = {
     top: () => `<div class="top">
 <div class="col S"><section class="bx sv"><h2>Services</h2>${Object.entries(SERV)
@@ -279,7 +297,7 @@ export const PG = {
         )}</section>${ad("mail", "v_dev", 120, 300, "Hire a developer and designer. Open for freelance")}
 ${box("p", "Words of the day", `<div class="in dy">${WORDS.map((w) => `<p><b>${w[0]}</b><br>${w[1]}</p>`).join("")}</div>`)}
 <section class="bx o" data-b="buttons"><h2>Link buttons</h2><div class="kk" style="padding:0 0 6px">${["ice", "gst", "mail", "dune", "lol", "osu", "fra", "kan", "rad", "pkb"].map((k) => im("k_" + k, 88, 31)).join("")}</div></section>${box("", "FAQ", `<div class="in dy">${FAQ.map((w) => `<p><b>Q. ${w[0]}</b><br>A. ${w[1]}</p>`).join("")}</div>`)}${ad("ads", "v_win", 120, 300, "Fake ad: you are visitor one million")}</div>
-<div class="col"><div class="wel">${im("welcome", 430, 58, "Welcome to my homepage!!")}<span>Last updated<br><b>2026/12/25</b> <i class="nw">NEW!</i></span></div>
+<div class="col"><div class="wel">${im("welcome", 430, 58, "Welcome to my homepage!!")}<span>Last updated<br><b>2026/12/26</b> <i class="nw">NEW!</i></span></div>
 <div class="bn" data-b="b1">${ad("picklehub", "w_pkh", 468, 60, "PickleHub, still running")}${ad("guestbook", "h_gst", 234, 60, "Sign my guestbook")}${ad("ems", "h_ems", 234, 60, "KII EMS")}${ad("samahan", "h_sam", 234, 60, "SAMAHAN")}${ad("block", "h_blk", 234, 60, "Block Diary")}${ad("catalogue", "w_open", 468, 60, "8 projects now open")}${ad("tetris", "h_tet", 234, 60, "Play Tetris")}</div>
 <section class="bx r" data-b="tabs"><div class="tb" role="tablist" id="tb">${Object.keys(T)
         .map((t) => `<button role="tab" data-t="${t}">${t}</button>`)
@@ -292,8 +310,8 @@ ${box("o", "Pick up! Project pictures", `<div class="shf">${sh.map((x) => `<a hr
 ${box("", "A word from our sponsors", `<div class="bn" style="padding:5px">${ads()}</div>`, "ads")}
 <div class="bn" data-b="b3">${ad("ads", "w_here", 468, 60, "Fake ad: your banner here")}</div>
 <div class="bn" data-b="b4">${["next", "react", "ts", "res", "ice", "ccna", "cum", "gst", "y2k", "dune", "mine", "lol", "osu", "pkb", "fra", "kan", "rad", "fig", "mail", "fr"].map((k) => im("k_" + k, 88, 31)).join("")}</div>
-<div class="ft"><a href="#top">Top</a> | <a href="#profile">Profile</a> | <a href="#catalogue">Projects</a> | <a href="#guestbook">Guestbook</a> | <a href="#mail">E-mail</a><br>Best viewed at 800 x 600. Copyright 2026 Emman Aguado.</div></div>
-<div class="col"><section class="bx pf">${im("s_me", 96, 116, "Emman smiling in a white shirt")}<h1>Emman Aguado</h1>Software Developer at Ingenuity Software<br><a href="#mail">Open for freelance work!</a><br>My time <span id="clk"></span></section>
+<div class="ft"><a href="#top">Top</a> | <a href="#profile">Profile</a> | <a href="#catalogue">Projects</a> | <a href="#guestbook">Guestbook</a> | <a href="#mail">E-mail</a><br>Best viewed at 800 x 600. Copyright 2026 Emmanuel Aguado.</div></div>
+<div class="col"><section class="bx pf">${im("s_me", 96, 116, "Emman smiling in a white shirt")}<h1>Emmanuel Aguado</h1>Software Developer at Ingenuity Software<br><a href="#mail">Open for freelance work!</a><br>My time <span id="clk"></span></section>
 <div class="mq"><span>Welcome to my homepage! *** PickleHub is live at picklehub.ph *** Last film: ${FILMS[0][0]} ${stars(FILMS[0][2])} *** Open for freelance work *** Please sign the guestbook! *** On repeat: ${MUSIC.join(", ")} ***</span></div>
 ${box("", "Weather in Davao", `<div data-wx="box">${wx()}</div>`, "weather")}${box("g", "Calendar", cal())}
 ${box(
@@ -330,11 +348,17 @@ ${box("g", "Guestbook", `<p class="in"><a href="#guestbook">Leave me a private m
     fortune: () =>
         `<div class="pg"><h1>Fortune</h1><p id="fo">What does today hold?</p><button class="sm" id="fb">Tell me!</button></div>`,
     profile: () =>
-        `<div class="pg"><h1>Profile</h1><table><tr><th>Name</th><td>Emman Aguado</td></tr><tr><th>Job</th><td>Software Developer at Ingenuity Software</td></tr><tr><th>Freelance</th><td>Open for freelance work. <a href="#mail">E-mail me</a></td></tr><tr><th>From</th><td>Philippines</td></tr><tr><th>School</th><td>BS Computer Science, cum laude. Ateneo de Davao University, 2022 to 2026</td></tr><tr><th>Tools</th><td>${TOOLS.map((t) => t[0]).join(", ")}</td></tr><tr><th>Off the clock</th><td>Films, pickleball and League of Legends</td></tr><tr><th>Certificates</th><td><a ${X} href="https://www.credly.com/badges/c8c3d7d5-8645-4af6-ac42-7995c2692471/linked_in_profile">CCNA: Introduction to Networks</a> (2025)<br><a ${X} href="https://www.credly.com/badges/8ea58519-9e14-4e62-b3cd-89f60a83a05a/linked_in_profile">Cisco Intro to Cybersecurity</a> (2024)</td></tr><tr><th>Links</th><td>${LINKS.map((l) => `<a href="${l[1]}" ${X}>${l[0]}</a>`).join(", ")}</td></tr></table></div>`,
+        `<div class="pg"><h1>Profile</h1><table><tr><th>Name</th><td>Emmanuel Aguado</td></tr><tr><th>Job</th><td>Software Developer at Ingenuity Software</td></tr><tr><th>Freelance</th><td>Open for freelance work. <a href="#mail">E-mail me</a></td></tr><tr><th>From</th><td>Philippines</td></tr><tr><th>School</th><td>BS Computer Science, cum laude. Ateneo de Davao University, 2022 to 2026. ${HONOURS} <a href="#school">Year by year</a></td></tr><tr><th>Tools</th><td>${TOOLS.map((t) => t[0]).join(", ")}</td></tr><tr><th>Off the clock</th><td>Films, pickleball and League of Legends</td></tr><tr><th>Certificates</th><td>${certificates}</td></tr><tr><th>Links</th><td>${Object.values(
+            LINKS
+        )
+            .map((l) => `<a href="${l[1]}" ${X}>${l[0]}</a>`)
+            .join(", ")}</td></tr></table></div>`,
     work: () =>
         `<div class="pg"><h1>Work history</h1>${PX.fire(150)}<table>${JOBS.map((j) => `<tr><th>${j.w}</th><td><b>${j.h}</b>${j.d.length ? `<ul class="d">${j.d.map((d) => `<li>${d}</li>`).join("")}</ul>` : ""}</td></tr>`).join("")}</table></div>`,
+    school: () =>
+        `<div class="pg"><h1>School</h1><p>BS Computer Science, cum laude. Ateneo de Davao University.<br>${HONOURS}</p><br><table>${schoolYears.map((y) => `<tr><th>${y.year}</th><td><b>${plain(y.title)}</b><ul class="d">${y.events.map((e) => `<li>${linked(e)}</li>`).join("")}</ul></td></tr>`).join("")}</table><h2>Certificates</h2><p>${certificates}</p></div>`,
     films: () =>
-        `<div class="pg"><h1>Films</h1><h2>My top 4</h2><ol class="rk" style="max-width:340px">${top4.map((l, i) => l.replace("<li>", `<li><b>${i + 1}</b>`)).join("")}</ol><h2>Watched lately</h2><table><tr><th>Date</th><th>Film</th><th>Rating</th></tr>${FILMS.map((f) => `<tr><td>${f[3]}</td><td><a href="${LB + f[4]}" ${X}>${f[0]}</a> (${f[1]})</td><td>${stars(f[2])}</td></tr>`).join("")}</table><p style="margin-top:9px"><a href="${LINKS[4][1]}" ${X}>More on Letterboxd</a></p></div>`,
+        `<div class="pg"><h1>Films</h1><h2>My top 4</h2><ol class="rk" style="max-width:340px">${top4.map((l, i) => l.replace("<li>", `<li><b>${i + 1}</b>`)).join("")}</ol><h2>Watched lately</h2><table><tr><th>Date</th><th>Film</th><th>Rating</th></tr>${FILMS.map((f) => `<tr><td>${f[3]}</td><td><a href="${LB + f[4]}" ${X}>${f[0]}</a> (${f[1]})</td><td>${stars(f[2])}</td></tr>`).join("")}</table><p style="margin-top:9px"><a href="${LINKS.letterboxd[1]}" ${X}>More on Letterboxd</a></p></div>`,
     guestbook: () =>
         `<div class="pg"><h1>Guestbook</h1><p>This one is private. Only I read what you write.</p><form class="gf" id="gf"><label for="gn">Name</label><input id="gn" name="name" maxlength="60" autocomplete="name"><label for="ge">E-mail</label><input id="ge" name="email" type="email" maxlength="120" autocomplete="email" placeholder="only if you want a reply"><label for="gm">Message</label><input id="gm" name="message" maxlength="1000" required><input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="b">Sign</button></form><p id="gs2" role="status"></p></div>`,
     catalogue: () => {
@@ -365,7 +389,7 @@ ${box("g", "Guestbook", `<p class="in"><a href="#guestbook">Leave me a private m
             ["samahan", "sam1", 3, 3, "Scan me"],
             ["thap", "thap3", 2, 3, "Menu"],
             ["picklehub", "pkh3", 4, 4, "Tournaments"],
-            ["picklehub", "pkh2", 4, 4, "Open Plays"],
+            ["picklehub", "pkb1", 4, 4, "Book a court"],
             ["T", "More soon!", 2, 3, "#ff0", "#c00"],
             ["ems", "ems1", 2, 3, "Dark mode"],
         ]

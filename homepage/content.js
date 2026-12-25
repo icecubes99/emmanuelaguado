@@ -1,16 +1,17 @@
-// WHAT THE SITE SAYS. Edit this file to change projects, jobs, films, jokes and so on.
+// WHAT THE OLD-INTERNET SITE SAYS. Edit this file to change projects, jobs, films, jokes and so on.
+// Links and school years are shared with the modern site, in lib/links.ts and lib/school.ts.
 // Films came from Letterboxd (icecubes99) on 24 Dec 2026; there is no automatic sync.
-export const LINKS = [
-    [
-        "Résumé",
-        "https://drive.google.com/file/d/1QhlUOjgZh03LRiY-_PCaMZm-iNPFYXUZ/view?usp=sharing",
-        "R",
-        "#e60012",
-    ],
-    ["GitHub", "https://github.com/icecubes99", "G", "#111"],
-    ["LinkedIn", "https://www.linkedin.com/in/EmmanuelAguado/", "in", "#0a5bd3"],
-    ["Behance", "https://www.behance.net/emmanueaguado", "Bē", "#0033cc"],
-    ["Letterboxd", "https://letterboxd.com/icecubes99/", "L", "#0a8f4b"],
+import { CredentialURLs, ProjectURLs } from "@/lib/links"
+
+export const LINKS = {
+    resume: ["Résumé", ProjectURLs.OwnResume],
+    github: ["GitHub", ProjectURLs.OwnGithub],
+    linkedin: ["LinkedIn", ProjectURLs.OwnLinkedIn],
+    letterboxd: ["Letterboxd", ProjectURLs.OwnLetterboxd],
+}
+export const CERTIFICATES = [
+    ["CCNA: Introduction to Networks", CredentialURLs.IntroToNetworks, 2025],
+    ["Cisco Intro to Cybersecurity", CredentialURLs.IntroToCybersecurity, 2024],
 ]
 export const PROJECTS = [
     {
@@ -20,17 +21,18 @@ export const PROJECTS = [
         y: "Now",
         c: "#11297b",
         h: "PickleHub: book pickleball courts across the Philippines",
-        d: "My biggest project, and it is still running. PickleHub is where players in the Philippines find pickleball clubs, book courts and join games. It is made at Ingenuity, and I am one of its lead developers.",
+        d: "My biggest project, and it is still running. Find a pickleball club in the Philippines, pick a court and your times, and pay online. It is made at Ingenuity, and I am one of its lead developers.",
         f: [
-            "Court booking with live availability and online payment",
-            "Open Plays with signups, skill levels and waitlists",
+            "Live schedules for every court",
+            "Several courts or days in one booking",
+            "Open Plays with skill levels and waitlists",
             "Tournaments with team registration",
             "Dashboards for clubs and hosts",
-            "Hubby, an AI assistant for finding courts and games",
+            "Hubby, an AI assistant",
         ],
         t: ["React", "Vite", "Supabase", "Tailwind CSS"],
-        i: ["pkh1", "pkh2", "pkh3", "pkh4"],
-        l: [["Visit PickleHub", "https://picklehub.ph/"]],
+        i: ["pkh1", "pkb1", "pkb2", "pkb3", "pkh2", "pkh3"],
+        l: [["Visit PickleHub", ProjectURLs.PickleHubSite]],
     },
     {
         id: "golfonline",
@@ -48,7 +50,7 @@ export const PROJECTS = [
         ],
         t: ["Next.js", "Material UI"],
         i: ["golf1", "golf2", "golf3", "golf4"],
-        l: [["See the site", "https://golfonline.ph/"]],
+        l: [["See the site", ProjectURLs.GolfOnlineSite]],
     },
     {
         id: "samahan",
@@ -61,7 +63,7 @@ export const PROJECTS = [
         f: ["Officers, departments and independent bodies", "Built with Next.js, hosted on Vercel"],
         t: ["Next.js", "Frontend", "Design"],
         i: ["sam2", "sam1", "sam3", "sam4"],
-        l: [["Visit the site", "https://samahan.addu.edu.ph/"]],
+        l: [["Visit the site", ProjectURLs.SamahanWebsite]],
     },
     {
         id: "subviz",
@@ -74,7 +76,7 @@ export const PROJECTS = [
         f: ["Monthly and yearly spending at a glance", "Add, edit and colour-code subscriptions"],
         t: ["Vite", "TypeScript", "Tailwind CSS"],
         i: ["sub1", "sub2", "sub3"],
-        l: [["Try SubViz", "https://subviz.vercel.app"]],
+        l: [["Try SubViz", ProjectURLs.SubVizSite]],
     },
     {
         id: "ems",
@@ -87,7 +89,7 @@ export const PROJECTS = [
         f: ["User roles and permissions", "Automatic payroll calculation", "Dark mode"],
         t: ["Next.js 14", "TypeScript", "Supabase", "Tailwind CSS"],
         i: ["ems1", "ems2", "ems3"],
-        l: [["Code", "https://github.com/icecubes99/ems-v2"]],
+        l: [],
     },
     {
         id: "block",
@@ -100,12 +102,7 @@ export const PROJECTS = [
         f: ["Save locations and journal entries", "Designed for phones"],
         t: ["Figma", "UI/UX", "Mobile"],
         i: ["bd1", "bd2", "bd3"],
-        l: [
-            [
-                "Open the Figma prototype",
-                "https://www.figma.com/proto/4GeasETcLd8s7pIyNNZAyj/Where-is-it--%7C-Minecraft-UXUI-comp?page-id=8%3A1597&node-id=8-1610&p=f&viewport=-1366%2C-1470%2C0.34&t=uXzS2XegPPjEmGX7-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=8%3A1610",
-            ],
-        ],
+        l: [["Open the Figma prototype", ProjectURLs.BlockDiaryFigma]],
     },
     {
         id: "thap",
@@ -118,12 +115,7 @@ export const PROJECTS = [
         f: ["Recipes and articles in clear sections"],
         t: ["Figma", "UI/UX", "Blog"],
         i: ["thap1", "thap2", "thap3"],
-        l: [
-            [
-                "See it on Behance",
-                "https://www.behance.net/gallery/215005673/The-Happy-Asian-Pessimist",
-            ],
-        ],
+        l: [["See it on Behance", ProjectURLs.THAPBehance]],
     },
     {
         id: "kii",
@@ -136,7 +128,7 @@ export const PROJECTS = [
         f: ["Services, regions and clients on one page"],
         t: ["Figma", "UI/UX", "Landing page"],
         i: ["kii1", "kii2", "kii3"],
-        l: [["See it on Behance", "https://www.behance.net/gallery/215006743/Kupler-Landing-Page"]],
+        l: [["See it on Behance", ProjectURLs.KIIWebsiteBehance]],
     },
 ]
 export const JOBS = [
@@ -206,6 +198,9 @@ export const TOOLS = [
     ["Tailwind CSS", "#0586a0"],
     ["Framer Motion", "#0055ff"],
     ["Jest", "#c21325"],
+    ["Supabase", "#1f8a5b"],
+    ["Vite", "#7a3cf0"],
+    ["Figma", "#c2410c"],
 ]
 
 // Favourites, jokes and labels
@@ -234,7 +229,7 @@ export const TV = [
 ]
 export const NEWS = [
     ["Open for freelance work", "mail"],
-    ["Graduated cum laude, BS Computer Science", "profile"],
+    ["Graduated cum laude, BS Computer Science", "school"],
     ["Now a lead developer on PickleHub", "picklehub"],
     ["On repeat: Frank Ocean, Kanye West, Radiohead", "music"],
     ["Main game: League of Legends", "games"],
@@ -243,15 +238,15 @@ export const NEWS = [
     ["Tetris: 40 Lines, Blitz and Zen", "tetris"],
 ]
 export const NEWLOG = [
+    ["12/26", "School page opened", "school"],
+    ["12/26", "PickleHub got court pictures", "picklehub"],
     ["12/26", "GolfOnline added", "golfonline"],
     ["12/25", "My real details are in", "profile"],
     ["12/25", "TV guide has real shows", "tv"],
-    ["12/25", "Fake ads department opened", "ads"],
     ["12/25", "Guestbook is now private", "guestbook"],
     ["12/25", "PickleHub added", "picklehub"],
     ["12/25", "Weather is live", "weather"],
     ["12/25", "Tetris opened", "tetris"],
-    ["12/25", "Footer got project pictures", "catalogue"],
     ["12/25", "Whole homepage redesigned", "top"],
 ]
 export const SERV = {
@@ -276,8 +271,8 @@ export const SERV = {
         ["star", "Fake ads", "ads"],
     ],
     Study: [
-        ["cap", "School", "profile"],
-        ["medal", "Certificates", "profile"],
+        ["cap", "School", "school"],
+        ["medal", "Certificates", "school"],
         ["floppy", "Tools", "profile"],
         ["folder", "Work", "work"],
     ],
