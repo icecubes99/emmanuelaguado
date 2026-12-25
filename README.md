@@ -8,7 +8,7 @@
 
 ## 🖥️ About this version
 
-Visitors land on a split portrait (`/`) and pick one of two sites:
+Visitors land on a computer split in two (`/`) and pick one of two sites:
 
 - `/modern`: the clean version, with `/about`, `/projects`, `/contact` and `/socials`. Lives in `app/(modern)` and `components`.
 - `/retro`: the old-internet version. Lives in `app/(retro)` and `homepage`. Edit `homepage/content.js` to change what it says.
