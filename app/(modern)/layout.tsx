@@ -54,6 +54,16 @@ export const metadata: Metadata = {
     },
 }
 
+/**
+ * The choice page's loader fades into the board (see globals.css). When a browser is too late for that
+ * it just skips the fade, but reports it as an error. Nothing is wrong, so it stays quiet.
+ */
+const ignoreSkippedFade = `addEventListener("unhandledrejection", (event) => {
+    if (!/^Transition was (aborted|skipped)/.test(event.reason?.message)) return
+    event.preventDefault()
+    event.stopImmediatePropagation()
+}, true)`
+
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -71,6 +81,7 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={archivo.variable}>
+                <script dangerouslySetInnerHTML={{ __html: ignoreSkippedFade }} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
