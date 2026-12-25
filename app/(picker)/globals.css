@@ -1,0 +1,343 @@
+/* The choice page: two halves, and a loader for each. */
+@font-face {
+    font-family: MSS;
+    src: url(https://cdn.jsdelivr.net/npm/98.css@0.1.20/fonts/converted/ms_sans_serif.woff2)
+        format("woff2");
+}
+@font-face {
+    font-family: MSS;
+    src: url(https://cdn.jsdelivr.net/npm/98.css@0.1.20/fonts/converted/ms_sans_serif_bold.woff2)
+        format("woff2");
+    font-weight: 700;
+}
+:root {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    /* the board's first colour, from the about tile */
+    --a: #141a26;
+    --board: color-mix(in srgb, var(--a) 11%, #edeff2);
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: var(--board);
+}
+/* Only for screen readers and search engines */
+h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.picker {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 280px;
+    display: grid;
+    --first: 1fr;
+    --second: 1fr;
+    grid-template: 100% / var(--first) var(--second);
+    overflow: hidden;
+    transition:
+        grid-template-columns 0.55s cubic-bezier(0.3, 0.9, 0.25, 1),
+        grid-template-rows 0.55s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+.half {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    display: grid;
+    place-content: center;
+    font-size: clamp(44px, 7.4vw, 124px);
+    line-height: 1.05;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+}
+.modern {
+    background: var(--a);
+    color: #fff;
+    font-family: var(--font-archivo), Helvetica, Arial, sans-serif;
+    font-weight: 250;
+    letter-spacing: -0.045em;
+    text-decoration: none;
+    transition: background 0.35s;
+}
+.retro {
+    background: #c0c0c0;
+    color: #0000ee;
+    font-family: "Times New Roman", Times, serif;
+    text-underline-offset: 0.08em;
+    text-decoration-thickness: 0.05em;
+}
+.half:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -8px;
+}
+.retro:focus-visible {
+    outline: 2px dotted #000;
+}
+.retro:active {
+    color: #ee0000;
+}
+@media (hover: hover) {
+    .picker:has(.modern:hover) {
+        --first: 1.35fr;
+    }
+    .picker:has(.retro:hover) {
+        --second: 1.35fr;
+    }
+    .modern:hover {
+        background: #1740c9;
+    }
+    .retro:hover {
+        color: #ee0000;
+    }
+}
+/* upright phones: one half above the other */
+@media (max-width: 699px) and (orientation: portrait) {
+    .picker {
+        grid-template: var(--first) var(--second) / 100%;
+    }
+}
+
+/* modern: the board lays itself out */
+.modern-loader {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--board);
+    animation: arrive 0.3s;
+    font-family: var(--font-archivo), Helvetica, Arial, sans-serif;
+}
+.loader-tile {
+    position: absolute;
+    overflow: hidden;
+    background: #fff;
+    opacity: 0;
+    transform: scale(0.82);
+    transition:
+        opacity 0.25s,
+        transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.loader-tile.in {
+    opacity: 1;
+    transform: none;
+}
+.loader-tile.small {
+    background: color-mix(in srgb, var(--a) 25%, #fff);
+}
+.loader-tile.related {
+    background: color-mix(in srgb, var(--a) 42%, #fff);
+}
+.loader-tile.related:has(img) {
+    background: color-mix(in srgb, var(--a) 20%, #fff);
+}
+.loader-tile.open {
+    background: var(--a);
+    color: #fff;
+    z-index: 1;
+    animation: settle 0.6s cubic-bezier(0.3, 0.9, 0.25, 1);
+}
+@keyframes arrive {
+    from {
+        background: transparent;
+    }
+}
+/* the picked half shrinks into the board's big tile */
+@keyframes settle {
+    from {
+        background: #1740c9;
+        left: 0;
+        top: 0;
+        width: 50vw;
+        height: 100vh;
+    }
+}
+/* with a pointer on it, that half was wider */
+@media (hover: hover) {
+    @keyframes settle {
+        from {
+            background: #1740c9;
+            left: 0;
+            top: 0;
+            width: 57.4vw;
+            height: 100vh;
+        }
+    }
+}
+@media (max-width: 699px) and (orientation: portrait) {
+    @keyframes settle {
+        from {
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 50vh;
+        }
+    }
+}
+.loader-tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    filter: grayscale(1) contrast(1.05);
+    mix-blend-mode: multiply;
+}
+/* the same place and size as the title on the board's first card */
+.loader-tile b,
+.loader-tile strong {
+    position: absolute;
+    left: calc(var(--u) * 0.19);
+    line-height: 1;
+    white-space: nowrap;
+}
+.loader-tile b {
+    top: calc(var(--u) * 0.17);
+    font-size: calc(var(--u) * 0.45);
+    font-weight: 250;
+    letter-spacing: -0.035em;
+}
+.loader-tile strong {
+    bottom: calc(var(--u) * 0.19);
+    font-size: calc(var(--u) * 1.05);
+    font-weight: 200;
+    line-height: 0.85;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+}
+.loader-tile strong small {
+    font-size: 0.4em;
+    margin-left: 0.15em;
+}
+
+/* old internet: a download window */
+.retro-loader {
+    background: #008080;
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    font:
+        11px/1.35 MSS,
+        "MS PGothic",
+        Osaka,
+        Geneva,
+        Arial,
+        sans-serif;
+    -webkit-font-smoothing: none;
+    word-spacing: 2px;
+    color: #000;
+}
+.window {
+    width: min(330px, 100%);
+    background: #d4d0c8;
+    border: 2px outset #fff;
+}
+.window button {
+    font: inherit;
+    color: #000;
+    background: #d4d0c8;
+    border: 2px outset #fff;
+    border-radius: 0;
+    cursor: pointer;
+}
+.window button:active {
+    border-style: inset;
+}
+.window button:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -5px;
+}
+.window-title {
+    display: flex;
+    align-items: center;
+    margin: 1px;
+    padding: 1px 1px 1px 4px;
+    background: #000080;
+    color: #fff;
+    font-weight: 700;
+}
+.window-title span {
+    flex: 1;
+}
+.window-title button {
+    width: 20px;
+    height: 18px;
+    padding: 0;
+    line-height: 1;
+}
+.window-body {
+    padding: 14px 16px 12px;
+    display: grid;
+    gap: 7px;
+}
+.window-body p {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sprites {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    margin-bottom: 6px;
+}
+.sprites canvas {
+    display: block;
+    image-rendering: pixelated;
+}
+.sprites span {
+    position: absolute;
+    left: 56px;
+    top: 0;
+    animation: fly 1s steps(9) infinite;
+}
+@keyframes fly {
+    50% {
+        translate: 85px -4px;
+    }
+    to {
+        translate: 170px 8px;
+    }
+}
+.blocks {
+    height: 20px;
+    border: 1px inset #fff;
+    background: #fff;
+    padding: 2px;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 2px;
+}
+.blocks i {
+    background: #000080;
+}
+.window-button {
+    justify-self: center;
+    min-width: 84px;
+    height: 24px;
+    margin-top: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .picker,
+    .modern,
+    .loader-tile {
+        transition: none;
+    }
+    .modern-loader,
+    .loader-tile.open,
+    .sprites span {
+        animation: none;
+    }
+}
