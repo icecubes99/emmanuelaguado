@@ -27,7 +27,8 @@ export const html = `<!DOCTYPE html>
 *{box-sizing:border-box}
 html{color-scheme:light;-webkit-text-size-adjust:100%}
 body{margin:0;height:100vh;height:100dvh;min-height:280px;display:flex;flex-direction:column}
-h1{text-wrap:balance;margin:0;padding:20px 16px;text-align:center;font:500 16px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#0a0a0a;border-bottom:1px solid #a3a3a3}
+/* Only for screen readers and search engines */
+h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 main{flex:1;display:grid;grid-template-columns:1fr 1fr}
 a{display:grid;place-items:center;font-size:clamp(44px,6.5vw,96px);line-height:1.05;-webkit-tap-highlight-color:transparent}
 .m{background:#fff;color:#0a0a0a;text-decoration:none;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.05em}
