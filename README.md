@@ -6,22 +6,18 @@
 
 **[Visit My Portfolio](https://emmanuelaguado.vercel.app/)**
 
-## 🚀 Features
+## 🖥️ About this version
 
-- Modern and clean design
-- Responsive layout
-- Project showcase
-- Skills and experience overview
-- Contact form
+A personal homepage that looks like the old internet: frames, blinking banners, a bitmap font and a playable Tetris.
 
-## 💻 Tech Stack
+- `homepage/content.js`: everything the site says. Start here to change projects, jobs, films or jokes.
+- `homepage/pages.js`: the pages. `app.js` runs them, `game.js` and `engine.js` are the game, `pixels.js` draws the icons.
+- `app/api/weather`: the live forecast, from Open-Meteo.
+- `app/actions/sign-guestbook.ts`: e-mails guestbook notes. Needs `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
 
-- Next.js 14
-- TypeScript
-- TailwindCSS
-- Framer Motion
-- Shadcn/ui
-- Vercel Hosting
+Run it with `npm run dev`, then open http://localhost:3000.
+
+The previous design is kept on the `old-portfolio` branch: `git switch old-portfolio`.
 
 ## 📝 Note
 
@@ -31,7 +27,7 @@ This repository contains the source code for my portfolio website. To see the li
 
 ## 📫 Contact
 
-Feel free to reach out to me through my portfolio website's contact form or connect with me on:
+Feel free to reach out to me through my portfolio website's guestbook or connect with me on:
 
 - [GitHub](https://github.com/icecubes99)
 - [LinkedIn](https://www.linkedin.com/in/EmmanuelAguado/)

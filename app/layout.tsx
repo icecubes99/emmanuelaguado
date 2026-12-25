@@ -1,17 +1,5 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
-import { Toaster } from "@/components/ui/toaster"
-
-const geistSans = Geist({
-    variable: "--font-geist-sans",
-    subsets: ["latin"],
-})
-
-const geistMono = Geist_Mono({
-    variable: "--font-geist-mono",
-    subsets: ["latin"],
-})
 
 export const metadata: Metadata = {
     title: {
@@ -19,7 +7,7 @@ export const metadata: Metadata = {
         template: "%s | Emmanuel Aguado",
     },
     description:
-        "Portfolio and personal website of Emmanuel Aguado, a versatile Software Developer currently open for work and eager to contribute to new projects and opportunities.",
+        "The homepage of Emmanuel Aguado, software developer and one of the lead developers of PickleHub. Open for freelance work.",
     keywords: [
         "Emmanuel Aguado",
         "Software Developer",
@@ -40,12 +28,12 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Emmanuel Aguado | Software Developer",
         description:
-            "Portfolio and personal website of Emmanuel Aguado, a versatile Software Developer currently open for work and eager to contribute to new projects and opportunities.",
+            "The homepage of Emmanuel Aguado, software developer and one of the lead developers of PickleHub. Open for freelance work.",
         url: "/",
         siteName: "Emmanuel Aguado",
         images: [
             {
-                url: "/metadata.png",
+                url: "/og.png",
                 width: 1200,
                 height: 630,
                 alt: "Emmanuel Aguado",
@@ -58,9 +46,8 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "Emmanuel Aguado | Software Developer",
         description:
-            "Portfolio and personal website of Emmanuel Aguado, a versatile Software Developer currently open for work and eager to contribute to new projects and opportunities.",
-        creator: "@yourtwitterhandle", // User can update this later
-        images: ["/metadata.png"],
+            "The homepage of Emmanuel Aguado, software developer and one of the lead developers of PickleHub. Open for freelance work.",
+        images: ["/og.png"],
     },
 }
 
@@ -80,12 +67,11 @@ export default function RootLayout({
 
     return (
         <html lang="en">
-            <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+            <body>
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
-                <Toaster />
                 {children}
             </body>
         </html>

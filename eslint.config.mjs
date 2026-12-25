@@ -9,6 +9,13 @@ const compat = new FlatCompat({
     baseDirectory: __dirname,
 })
 
-const eslintConfig = [...compat.extends("next/core-web-vitals", "next/typescript")]
+const eslintConfig = [
+    ...compat.extends("next/core-web-vitals", "next/typescript"),
+    {
+        // Plain browser code with short one-line conditions
+        files: ["homepage/**/*.js"],
+        rules: { "@typescript-eslint/no-unused-expressions": "off" },
+    },
+]
 
 export default eslintConfig
