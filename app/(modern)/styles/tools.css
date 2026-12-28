@@ -13,7 +13,7 @@
     flex: 1;
     min-height: 0;
     display: grid;
-    grid-template-columns: max(94px, calc(var(--u) * 0.98)) 1fr;
+    grid-template-columns: max(94px, calc(var(--u) * 0.86)) 1fr;
     border-top: 1px solid #ffffff40;
     cursor: pointer;
 }
@@ -42,7 +42,7 @@
     gap: 1px;
 }
 .card .tool-row .uses button {
-    padding: 0 calc(var(--u) * 0.06);
+    padding: 0 calc(var(--u) * 0.045);
     font-size: max(12px, calc(var(--u) * 0.074));
     line-height: 1.15;
     text-align: left;
@@ -69,7 +69,8 @@
 .held-uses {
     display: none;
 }
-@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+/* below this width the names no longer fit in the blocks */
+@media (max-width: 1000px), (max-aspect-ratio: 1/1) {
     .tile:not(.full) .tool-row .uses button {
         font-size: 0;
         pointer-events: none;
@@ -93,6 +94,8 @@
         padding: 0 8px;
         font-size: 13px;
     }
+}
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
     /* full screen has the height to put the names under each tool */
     .full .tools-card {
         overflow: auto;
@@ -112,11 +115,8 @@
         flex-wrap: wrap;
         gap: 4px;
     }
-    .card.tools-card .tool-row .uses button {
+    .full .tools-card .tool-row .uses button {
         min-height: 30px;
         padding: 0 8px;
-    }
-    .tile:not(.full) .card.tools-card .tool-row .uses button {
-        min-height: 0;
     }
 }
