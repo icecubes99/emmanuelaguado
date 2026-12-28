@@ -55,3 +55,9 @@
     padding: 0 12px;
     min-height: 40px;
 }
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+    /* the larger sizes would push the last line over the text below */
+    .tile:not(.full) .skills button {
+        font-size: max(15px, calc(var(--u) * (0.115 + var(--uses) * 0.052)));
+    }
+}
