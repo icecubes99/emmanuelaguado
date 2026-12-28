@@ -59,7 +59,14 @@
     display: grid;
     grid-template-columns: repeat(6, 1fr);
 }
-.tile:not(.full) .earlier-films .poster:nth-child(n + 7) {
+.earlier-films small {
+    display: block;
+    padding: calc(var(--u) * 0.045) calc(var(--u) * 0.06);
+    font-size: max(12px, calc(var(--u) * 0.08));
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.tile:not(.full) .earlier-films > :nth-child(n + 7) {
     display: none;
 }
 .full .earlier-films {

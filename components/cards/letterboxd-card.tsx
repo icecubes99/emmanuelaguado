@@ -45,7 +45,10 @@ export default function LetterboxdCard() {
             {earlier.length > 0 && (
                 <div className="earlier-films">
                     {earlier.map((film) => (
-                        <Poster key={film.link} film={film} />
+                        <div key={film.link}>
+                            <Poster film={film} />
+                            {film.rating && <small aria-hidden="true">{film.rating}/5</small>}
+                        </div>
                     ))}
                 </div>
             )}
@@ -54,9 +57,10 @@ export default function LetterboxdCard() {
 }
 
 function Poster({ film }: { film: Film }) {
+    const rating = film.rating ? `, ${film.rating} out of 5` : ""
     return (
         <a className="poster" href={film.link} target="_blank" rel="noopener" title={film.title}>
-            <img src={film.poster} alt={`${film.title}, ${film.year}`} />
+            <img src={film.poster} alt={`${film.title}, ${film.year}${rating}`} />
         </a>
     )
 }
