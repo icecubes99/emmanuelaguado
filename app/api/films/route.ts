@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import type { Film } from "@/hooks/use-live-data"
 import { ProjectURLs } from "@/lib/links"
 
-// The last films in my public Letterboxd diary. The answer is kept for 5 minutes.
+// The last films in my public Letterboxd diary, checked on every visit.
 const FEED = `${ProjectURLs.OwnLetterboxd}rss/`
 
 const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }
@@ -32,22 +32,32 @@ function readFilm(item: string): Film | null {
     return isComplete && film.link.startsWith("https://letterboxd.com/") ? film : null
 }
 
+async function readDiary() {
+    const res = await fetch(FEED, { cache: "no-store", signal: AbortSignal.timeout(8000) })
+    if (!res.ok) throw new Error(`Letterboxd answered ${res.status}`)
+    const items = (await res.text()).match(/<item>[\s\S]*?<\/item>/g) ?? []
+    const films = items.map(readFilm).filter((film) => film !== null)
+    if (!films.length) throw new Error("no films in the feed")
+    films.sort((a, b) => b.watched.localeCompare(a.watched))
+    return films.slice(0, 10)
+}
+
+/** Visits this close together share one check, so that a busy moment doesn't flood Letterboxd */
+const SHARED_FOR = 10_000
+let check: { began: number; films: Promise<Film[]> } | undefined
+/** Shown when a check fails */
+let lastGood: Film[] | undefined
+
 export const dynamic = "force-dynamic"
 
 export async function GET() {
+    if (!check || Date.now() - check.began > SHARED_FOR)
+        check = { began: Date.now(), films: readDiary() }
     try {
-        const res = await fetch(FEED, {
-            next: { revalidate: 300 },
-            signal: AbortSignal.timeout(8000),
-        })
-        if (!res.ok) throw new Error(`Letterboxd answered ${res.status}`)
-        const items = (await res.text()).match(/<item>[\s\S]*?<\/item>/g) ?? []
-        const films = items.map(readFilm).filter((film) => film !== null)
-        if (!films.length) throw new Error("no films in the feed")
-        films.sort((a, b) => b.watched.localeCompare(a.watched))
-        return NextResponse.json(films.slice(0, 10))
+        lastGood = await check.films
+        return NextResponse.json(lastGood)
     } catch (error) {
         console.error("Films:", error)
-        return NextResponse.json([], { status: 502 })
+        return lastGood ? NextResponse.json(lastGood) : NextResponse.json([], { status: 502 })
     }
 }
