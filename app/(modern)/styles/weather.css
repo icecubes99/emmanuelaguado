@@ -1,51 +1,45 @@
-/* weather: one drawing per kind of day */
-.weather-card {
-    padding-bottom: 0;
-    overflow: hidden;
+/* weather: the temperature by the hour */
+.hour-columns {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
 }
-.weather-drawing {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+.hour-columns i {
+    flex: 1;
+    background: #ffffff38;
+    transition: height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.weather-drawing svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    animation: in 0.5s;
+.hour-columns i.picked {
+    background: #fff;
 }
-.raindrop {
-    animation: rn 2.4s linear infinite;
+.hour-names {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: calc(var(--u) * 0.05) 0;
+    font-size: max(12px, calc(var(--u) * 0.08));
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
 }
-@keyframes rn {
-    to {
-        transform: translate(-130px, 430px);
-    }
+.hour-names span {
+    padding-left: calc(var(--u) * 0.05);
 }
-.weather-card .heading,
-.weather-text,
-.weather-days {
-    position: relative;
-}
-.weather-text {
-    margin-top: auto;
-}
-.weather-text p {
-    margin-top: calc(var(--u) * 0.12);
-}
-.weather-text .big-text {
-    font-size: calc(var(--u) * 1.25);
+.hour-names span:first-child {
+    padding-left: calc(var(--u) * 0.19);
 }
 .weather-days {
     display: flex;
     margin: 0 calc(var(--u) * -0.19);
-    background: var(--a);
+}
+.weather-card .weather-days {
+    margin-top: calc(var(--u) * -0.11);
 }
 .card .weather-days button {
     flex: 1;
     border: 0;
     border-top: 1px solid #ffffff80;
-    min-height: max(52px, calc(var(--u) * 0.42));
+    min-height: max(44px, calc(var(--u) * 0.36));
     padding: 0 calc(var(--u) * 0.1);
     justify-content: space-between;
 }

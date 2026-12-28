@@ -1,67 +1,80 @@
+import { useState } from "react"
 import { useNow } from "@/hooks/use-now"
 import { manilaMinutes, manilaTime } from "@/lib/manila-time"
+import { tiles } from "@/lib/tiles"
 import { Card, CardHeading } from "../card"
+import HourBand, { hourName, HOURS } from "../hour-band"
 
 const DAY = 24 * 60
-const SUNRISE = 6 * 60
-const SUNSET = 18 * 60
 const MANILA_OFFSET = 8 * 60
 
-/** Sky colours through the day, by minutes since midnight. */
-const sky: [number, string][] = [
-    [0, "#0f1a3c"],
-    [300, "#1a2350"],
-    [375, "#8a3f5c"],
-    [480, "#0d65a6"],
-    [960, "#0d65a6"],
-    [1080, "#a5402a"],
-    [1170, "#3a2a5e"],
-    [1440, "#0f1a3c"],
-]
+const isDaytime = (hour: number) => hour >= 6 && hour < 18
 
-function skyColor(minutes: number) {
-    const next = sky.findIndex(([start]) => start > minutes)
-    const [from, fromColor] = sky[next - 1]
-    const [to, toColor] = sky[next]
-    const share = (minutes - from) / (to - from)
-    const channel = (color: string, i: number) => parseInt(color.slice(i, i + 2), 16)
-    const mixed = [1, 3, 5].map((i) =>
-        Math.round(channel(fromColor, i) * (1 - share) + channel(toColor, i) * share)
+const clock = (minutes: number) =>
+    [Math.floor(minutes / 60), minutes % 60].map((part) => String(part).padStart(2, "0")).join(":")
+
+/** The visitor's time when it is this many minutes past midnight for me. */
+function visitorTime(minutes: number, ahead: number) {
+    const theirs = minutes - ahead
+    return { minutes: (theirs + DAY) % DAY, day: Math.floor(theirs / DAY) }
+}
+
+function comparison(minutes: number, ahead: number) {
+    if (!ahead) return "We’re in the same time zone."
+    const theirs = visitorTime(minutes, ahead)
+    const otherDay = theirs.day < 0 ? ", the day before" : theirs.day > 0 ? ", the day after" : ""
+    return `${clock(theirs.minutes)} where you are${otherDay}.`
+}
+
+/** One day in 24 cells, light while the sun is up. */
+function DayRow({ name, hours, picked }: { name: string; hours: number[]; picked: number }) {
+    return (
+        <div className="day-row" aria-hidden="true">
+            {hours.map((hour, i) => (
+                <i
+                    key={i}
+                    className={i === picked ? "picked" : isDaytime(hour) ? "daytime" : undefined}
+                >
+                    {(i === picked || (i % 3 === 0 && Math.abs(i - picked) > 1)) && hour}
+                </i>
+            ))}
+            <span>{name}</span>
+        </div>
     )
-    return `#${mixed.map((value) => value.toString(16).padStart(2, "0")).join("")}`
 }
 
-/** How the visitor's clock compares with Manila's. */
-function comparison(now: Date) {
-    const difference = Math.round(MANILA_OFFSET + now.getTimezoneOffset())
-    if (!difference) return "We’re in the same time zone."
-    const here = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
-    const day = Math.floor((now.getHours() * 60 + now.getMinutes() + difference) / DAY)
-    const otherDay =
-        day > 0 ? ", and already tomorrow here" : day < 0 ? ", and still yesterday here" : ""
-    return `It’s ${here} where you are${otherDay}.`
-}
-
-/** My time, under a sun or moon that crosses the sky with it. */
+/** My time, and my day laid over the visitor's. */
 export default function ClockCard() {
     const now = useNow()
-    const minutes = manilaMinutes(now)
-    const isDay = minutes >= SUNRISE && minutes < SUNSET
-    const progress = ((minutes - (isDay ? SUNRISE : SUNSET) + DAY) % DAY) / (DAY / 2)
+    const [picked, setPicked] = useState<number | null>(null)
+    const minutesNow = manilaMinutes(now)
+    const minutes = picked === null ? minutesNow : picked * 60
+    const hour = Math.floor(minutes / 60)
+    /** How many minutes I am ahead of the visitor */
+    const ahead = MANILA_OFFSET + now.getTimezoneOffset()
+    const text = comparison(minutes, ahead)
     return (
-        <Card color={skyColor(minutes)} className="clock-card">
+        <Card color={tiles.clock.color} className="clock-card">
             <CardHeading>My time</CardHeading>
-            <div className="sky" aria-hidden="true">
-                <i
-                    style={{
-                        left: `${progress * 100}%`,
-                        top: `${100 - Math.sin(progress * Math.PI) * 62}%`,
-                        background: isDay ? "#ffdc7a" : "#e6ebff",
-                    }}
-                />
-            </div>
-            <div className="big-text">{manilaTime(now)}</div>
-            <p>{comparison(now)}</p>
+            <div className="big-text">{picked === null ? manilaTime(now) : hourName(picked)}</div>
+            <p>{text}</p>
+            <HourBand
+                label="Hour of my day"
+                hour={hour}
+                meaning={`${clock(minutes)} for me. ${text}`}
+                onPick={setPicked}
+            >
+                <DayRow name="Me" hours={HOURS} picked={hour} />
+                {ahead !== 0 && (
+                    <DayRow
+                        name="You"
+                        hours={HOURS.map((mine) =>
+                            Math.floor(visitorTime(mine * 60, ahead).minutes / 60)
+                        )}
+                        picked={hour}
+                    />
+                )}
+            </HourBand>
         </Card>
     )
 }

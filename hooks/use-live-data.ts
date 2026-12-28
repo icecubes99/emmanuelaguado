@@ -6,6 +6,8 @@ export interface WeatherDay {
     icon: "sun" | "grey" | "cloud"
     high: number
     low: number
+    /** Degrees and the chance of rain in percent, for each of the 24 hours */
+    hours: { degrees: number; rain: number }[]
 }
 
 export interface GithubActivity {

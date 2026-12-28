@@ -61,13 +61,12 @@
     .card .project-row,
     .card .send,
     .send span::after,
-    .sky i {
+    .hour-columns i {
         transition: none;
     }
     .face > *,
     .card,
-    .projector i,
-    .raindrop {
+    .projector i {
         animation: none;
     }
 }
