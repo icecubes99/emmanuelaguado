@@ -1,63 +1,122 @@
-/* tools: words sized by use */
-.skills {
+/* tools: a row for each, with a block for every project and job that used it */
+.tools-card {
+    overflow: hidden;
+}
+.tool-rows {
     flex: 1;
-    display: flex;
-    flex-wrap: wrap;
-    align-content: space-between;
-    align-items: baseline;
-    gap: 0 calc(var(--u) * 0.13);
     min-height: 0;
-}
-.card .skills button {
-    border: 0;
-    padding: 2px 0;
-    min-height: 24px;
-    font-weight: calc(420 - var(--uses) * 45);
-    font-size: max(16px, calc(var(--u) * (0.125 + var(--uses) * 0.068)));
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    transition: opacity 0.2s;
-}
-.full .skills button {
-    font-size: max(22px, calc(var(--u) * (0.17 + var(--uses) * 0.115)));
-}
-.card .skills:hover button:not(:hover) {
-    opacity: 0.45;
-}
-.card .skills button:hover {
-    background: none;
-    color: #fff;
-}
-.card .skills button[aria-pressed="true"] {
-    background: none;
-    color: #fff;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.12em;
-    opacity: 1;
-}
-.skill-uses {
-    flex: none;
+    margin-right: calc(var(--u) * -0.19);
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-    align-items: center;
-    align-content: flex-start;
-    min-height: 96px;
-    border-top: 1px solid #ffffff66;
-    padding-top: 8px;
+    flex-direction: column;
 }
-.skill-uses p:first-child:not(:last-child) {
-    margin-right: 6px;
-    font-weight: 600;
+.tool-row {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: max(94px, calc(var(--u) * 0.98)) 1fr;
+    border-top: 1px solid #ffffff40;
+    cursor: pointer;
 }
-.card .skill-uses button {
-    padding: 0 12px;
-    min-height: 40px;
+.card .tool-row button {
+    min-height: 0;
+    border: 0;
+}
+.card .tool-row .tool-name {
+    padding: 0;
+    font-size: max(15px, calc(var(--u) * 0.135));
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+.card .tool-row .tool-name:is(:hover, [aria-pressed="true"]) {
+    background: none;
+    color: #fff;
+}
+.card .tool-row .tool-name[aria-pressed="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+}
+.uses {
+    display: grid;
+    gap: 1px;
+}
+.card .tool-row .uses button {
+    padding: 0 calc(var(--u) * 0.06);
+    font-size: max(12px, calc(var(--u) * 0.074));
+    line-height: 1.15;
+    text-align: left;
+    background: #ffffff2e;
+}
+.card .tool-row.current .uses button {
+    background: #fff;
+    color: var(--a);
+}
+.card .tool-row .uses button:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.open .tool-row button:focus-visible {
+    outline-offset: -3px;
+}
+.open .tool-row.current .uses button:focus-visible {
+    outline-color: var(--a);
+}
+.card .tools-footer p {
+    max-width: none;
+    font-size: max(13px, calc(var(--u) * 0.088));
+}
+.held-uses {
+    display: none;
 }
 @media (max-width: 759px), (max-aspect-ratio: 1/1) {
-    /* the larger sizes would push the last line over the text below */
-    .tile:not(.full) .skills button {
-        font-size: max(15px, calc(var(--u) * (0.115 + var(--uses) * 0.052)));
+    .tile:not(.full) .tool-row .uses button {
+        font-size: 0;
+        pointer-events: none;
+    }
+    .tile:not(.full) .tools-footer {
+        height: 62px;
+    }
+    .tile:not(.full) .held-uses {
+        display: block;
+    }
+    .tile:not(.full) .held-uses + p {
+        display: none;
+    }
+    .held-uses .uses {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .card .held-uses button {
+        min-height: 28px;
+        padding: 0 8px;
+        font-size: 13px;
+    }
+    /* full screen has the height to put the names under each tool */
+    .full .tools-card {
+        overflow: auto;
+    }
+    .full .tool-rows {
+        flex: 1 0 auto;
+    }
+    .full .tool-row {
+        flex: 1 0 auto;
+        grid-template-columns: 1fr;
+        align-content: center;
+        gap: 4px;
+        padding: 6px 0;
+    }
+    .full .tool-row .uses {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .card.tools-card .tool-row .uses button {
+        min-height: 30px;
+        padding: 0 8px;
+    }
+    .tile:not(.full) .card.tools-card .tool-row .uses button {
+        min-height: 0;
     }
 }
