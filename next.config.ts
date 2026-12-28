@@ -2,7 +2,7 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
     // Hides the round Next.js badge that covers the menu while developing
-    devIndicators: { appIsrStatus: false, buildActivity: false },
+    devIndicators: false,
     // The modern site used to be five pages. Each old address now opens its tile.
     async redirects() {
         return [
