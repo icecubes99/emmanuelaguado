@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { ProjectURLs } from "@/lib/links"
 import { projectKeys, projects } from "@/lib/projects"
 
@@ -19,7 +20,8 @@ export default function PlainVersion() {
             </ul>
             <p>
                 <a href={ProjectURLs.OwnLinkedIn}>LinkedIn</a>{" "}
-                <a href={ProjectURLs.OwnGithub}>GitHub</a> <a href="/retro">Old internet version</a>
+                <a href={ProjectURLs.OwnGithub}>GitHub</a>{" "}
+                <Link href="/retro">Old internet version</Link>
             </p>
         </div>
     )
