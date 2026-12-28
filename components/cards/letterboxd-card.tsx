@@ -1,25 +1,62 @@
+import type { Film } from "@/hooks/use-live-data"
 import { ProjectURLs } from "@/lib/links"
 import { tiles } from "@/lib/tiles"
-import { Card, CardHeading } from "../card"
+import { useBoard } from "../board-context"
+import { Card, CardHeading, CardLink } from "../card"
 
-/** A film projector: the link sits on the lit screen. */
+const day = (date: string) =>
+    new Date(`${date}T00:00Z`).toLocaleDateString("en-GB", {
+        timeZone: "UTC",
+        day: "numeric",
+        month: "short",
+    })
+
+/** The film I watched last, and a row of the ones before it, from my Letterboxd diary. */
 export default function LetterboxdCard() {
+    const { films } = useBoard()
+    const [last, ...earlier] = films ?? []
     return (
-        <Card color={tiles.letterboxd.color}>
-            <CardHeading>Films</CardHeading>
-            <p>I log what I watch on Letterboxd.</p>
-            <div className="projector">
-                <i />
-                <a
-                    className="projector-screen"
-                    href={ProjectURLs.OwnLetterboxd}
-                    target="_blank"
-                    rel="noopener"
-                >
-                    <b>icecubes99</b>
-                    <small>Open Letterboxd ↗</small>
-                </a>
+        <Card color={tiles.letterboxd.color} className="films-card">
+            <div className="last-film">
+                <div className="film-text">
+                    <CardHeading>Films</CardHeading>
+                    {last && (
+                        <div className="film-details">
+                            <strong>{last.title}</strong>
+                            <p>{last.year}</p>
+                            <p>
+                                Watched {last.again && "again "}on {day(last.watched)}
+                                {last.rating && <span>, {last.rating} out of 5</span>}
+                            </p>
+                        </div>
+                    )}
+                    {films === null && (
+                        <div className="film-details">
+                            <strong>icecubes99</strong>
+                            <p>I log what I watch on Letterboxd.</p>
+                        </div>
+                    )}
+                    <div className="actions">
+                        <CardLink href={ProjectURLs.OwnLetterboxd}>Open Letterboxd</CardLink>
+                    </div>
+                </div>
+                {last && <Poster film={last} />}
             </div>
+            {earlier.length > 0 && (
+                <div className="earlier-films">
+                    {earlier.map((film) => (
+                        <Poster key={film.link} film={film} />
+                    ))}
+                </div>
+            )}
         </Card>
+    )
+}
+
+function Poster({ film }: { film: Film }) {
+    return (
+        <a className="poster" href={film.link} target="_blank" rel="noopener" title={film.title}>
+            <img src={film.poster} alt={`${film.title}, ${film.year}`} />
+        </a>
     )
 }

@@ -65,8 +65,7 @@
         transition: none;
     }
     .face > *,
-    .card,
-    .projector i {
+    .card {
         animation: none;
     }
 }

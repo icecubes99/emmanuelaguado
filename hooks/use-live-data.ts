@@ -10,6 +10,20 @@ export interface WeatherDay {
     hours: { degrees: number; rain: number }[]
 }
 
+export interface Film {
+    title: string
+    year: string
+    /** As 2026-12-25 */
+    watched: string
+    /** Not the first time */
+    again: boolean
+    /** Out of 5, in halves. Null without one */
+    rating: number | null
+    /** My entry on Letterboxd */
+    link: string
+    poster: string
+}
+
 export interface GithubActivity {
     /** The first day, always a Sunday */
     from: string
@@ -36,5 +50,8 @@ function useApi<T>(path: string) {
 }
 
 export const useWeather = () => useApi<WeatherDay[]>("/api/weather")
+
+/** The last films I watched, the newest first. */
+export const useFilms = () => useApi<Film[]>("/api/films")
 
 export const useGithubActivity = () => useApi<GithubActivity>("/api/github")

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react"
-import type { GithubActivity, WeatherDay } from "@/hooks/use-live-data"
+import type { Film, GithubActivity, WeatherDay } from "@/hooks/use-live-data"
 import type { TileKey } from "@/lib/tiles"
 
 interface BoardContextValue {
@@ -15,6 +15,7 @@ interface BoardContextValue {
     showPicture: (picture: HTMLImageElement) => void
     weather?: WeatherDay[] | null
     githubActivity?: GithubActivity | null
+    films?: Film[] | null
     /** What cards remember while they are closed, see useKept */
     kept: Map<string, unknown>
 }

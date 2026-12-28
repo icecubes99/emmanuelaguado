@@ -19,7 +19,7 @@ Where things are:
 - `hooks`: the state of the board, live data and the loader.
 - `homepage`: the old-internet version, in plain JavaScript. Edit `homepage/content.js` to change what it says. Links and school years come from `lib`.
 
-The weather comes from Open-Meteo, and the GitHub activity from github-contributions-api.jogruber.de. The contact form and the guestbook send e-mail, and need `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
+The weather comes from Open-Meteo, the films on the modern site from the public Letterboxd feed, and the GitHub activity from github-contributions-api.jogruber.de. The contact form and the guestbook send e-mail, and need `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
 
 Run it with `npm run dev`, then open http://localhost:3000.
 

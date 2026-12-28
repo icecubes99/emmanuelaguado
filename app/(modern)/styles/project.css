@@ -43,6 +43,9 @@
 .full .side-picture .pictures img {
     object-position: 50% 30%;
 }
+.card.linkedin-card .pictures img {
+    object-position: 44% 30%;
+}
 .projects-card {
     padding: 0;
     gap: 0;

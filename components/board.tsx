@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { useBoardState } from "@/hooks/use-board-state"
-import { useGithubActivity, useWeather } from "@/hooks/use-live-data"
+import { useFilms, useGithubActivity, useWeather } from "@/hooks/use-live-data"
 import { measure, neighbour } from "@/lib/board-layout"
 import { tileKeys, tiles, type TileKey } from "@/lib/tiles"
 import { BoardContext } from "./board-context"
@@ -17,6 +17,7 @@ export default function Board({ children }: { children: ReactNode }) {
     const [kept] = useState(() => new Map<string, unknown>())
     const weather = useWeather()
     const githubActivity = useGithubActivity()
+    const films = useFilms()
     const board = useRef<HTMLElement>(null)
     const zoom = useRef<PictureZoomHandle>(null)
 
@@ -106,9 +107,10 @@ export default function Board({ children }: { children: ReactNode }) {
             showPicture,
             weather,
             githubActivity,
+            films,
             kept,
         }),
-        [full, openTile, toggleFull, showPicture, weather, githubActivity, kept]
+        [full, openTile, toggleFull, showPicture, weather, githubActivity, films, kept]
     )
 
     if (!state) return <main id="board">{children}</main>

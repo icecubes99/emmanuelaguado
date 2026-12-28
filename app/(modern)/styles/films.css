@@ -1,0 +1,78 @@
+/* films: posters edge to edge, the last one large and the ones before it in a row */
+.films-card.card {
+    padding: 0;
+    gap: 0;
+}
+.last-film {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: space-between;
+}
+.film-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 0.14);
+    padding: calc(var(--u) * 0.17) calc(var(--u) * 0.15) calc(var(--u) * 0.17) calc(var(--u) * 0.19);
+}
+.film-details {
+    margin-top: auto;
+}
+.film-details strong {
+    display: block;
+    margin-bottom: calc(var(--u) * 0.07);
+    font-weight: 300;
+    font-size: max(19px, calc(var(--u) * 0.2));
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+}
+.film-details span,
+.film-text .card-link {
+    white-space: nowrap;
+}
+.poster {
+    display: block;
+    aspect-ratio: 2/3;
+    position: relative;
+}
+.poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.poster:is(:hover, :focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid #fff;
+}
+.last-film .poster {
+    flex: none;
+    height: 100%;
+    max-width: 52%;
+}
+.earlier-films {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+}
+.tile:not(.full) .earlier-films .poster:nth-child(n + 7) {
+    display: none;
+}
+.full .earlier-films {
+    grid-template-columns: repeat(9, 1fr);
+}
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+    .card .film-text .card-link {
+        padding: 0 10px;
+    }
+    .full .last-film {
+        flex: 1 0 calc(var(--u) * 2.6);
+    }
+    .full .earlier-films {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
