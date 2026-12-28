@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     },
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://emmanuelaguado.dev"),
     alternates: {
-        canonical: "/modern",
+        canonical: "/",
     },
     openGraph: {
         title: "Emmanuel Aguado | Software Developer",
         description:
             "Emmanuel Aguado is a Software Developer at Ingenuity and one of the lead developers of PickleHub. Projects, work and contact on one screen. Open to freelance.",
-        url: "/modern",
+        url: "/",
         siteName: "Emmanuel Aguado",
         images: [
             {
@@ -54,16 +54,6 @@ export const metadata: Metadata = {
     },
 }
 
-/**
- * The choice page's loader fades into the board (see globals.css). When a browser is too late for that
- * it just skips the fade, but reports it as an error. Nothing is wrong, so it stays quiet.
- */
-const ignoreSkippedFade = `addEventListener("unhandledrejection", (event) => {
-    if (!/^Transition was (aborted|skipped)/.test(event.reason?.message)) return
-    event.preventDefault()
-    event.stopImmediatePropagation()
-}, true)`
-
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -81,7 +71,6 @@ export default function RootLayout({
     return (
         <html lang="en">
             <body className={archivo.variable}>
-                <script dangerouslySetInnerHTML={{ __html: ignoreSkippedFade }} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

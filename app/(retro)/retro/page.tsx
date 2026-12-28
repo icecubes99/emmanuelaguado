@@ -1,6 +1,7 @@
 import Homepage from "@/homepage/homepage"
 import { PG, SHELL } from "@/homepage/pages"
 import type { Metadata } from "next"
+import Link from "next/link"
 
 export const metadata: Metadata = {
     alternates: { canonical: "/retro" },
@@ -29,7 +30,7 @@ export default function Home() {
                     Text size: <button data-z="1">Small</button>{" "}
                     <button data-z="1.25">Large</button>
                 </span>
-                <a href="/modern">Switch to the modern site</a>
+                <Link href="/">Switch to the modern site</Link>
             </div>
             <header>
                 <nav className="ic" id="i1" aria-label="Pages" {...html(SHELL.i1())} />

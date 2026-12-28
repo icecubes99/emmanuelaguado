@@ -18,15 +18,15 @@ const nothingYet: LoadProgress = { done: 0, total: 0, file: "" }
 /** The files of ours that a page asks for in its HTML. */
 async function filesOf(path: string, signal: AbortSignal) {
     const html = await fetch(path, { signal }).then((response) => response.text())
-    const links = html.matchAll(/(?:src|href)="(\/(?:_next\/static|pixel|board)\/[^"]+)"/g)
+    const links = html.matchAll(/(?:src|href)="(\/(?:_next\/static|pixel)\/[^"]+)"/g)
     return Array.from(links, ([, url]) => url.replaceAll("&amp;", "&"))
 }
 
 /**
- * Downloads everything a version of the site needs, then goes there. The progress is real: it counts
- * files that have arrived. `extra` lists files that the page only asks for once it runs.
+ * Downloads everything the old-internet version needs, then goes there. The progress is real: it counts
+ * files that have arrived.
  */
-export function useSiteLoader(path: string, extra: string[]) {
+export function useSiteLoader(path: string) {
     const [progress, setProgress] = useState(nothingYet)
 
     useEffect(() => {
@@ -43,7 +43,7 @@ export function useSiteLoader(path: string, extra: string[]) {
         filesOf(path, stop.signal)
             .catch(() => [])
             .then((files) => {
-                const all = [...new Set([...files, ...extra])]
+                const all = [...new Set(files)]
                 total = all.length
                 all.forEach(get)
             })
@@ -62,7 +62,7 @@ export function useSiteLoader(path: string, extra: string[]) {
             clearInterval(timer)
             stop.abort()
         }
-    }, [path, extra])
+    }, [path])
 
     return progress
 }

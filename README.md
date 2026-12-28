@@ -8,20 +8,18 @@
 
 ## 🖥️ About this version
 
-Visitors land on a two-way choice (`/`) and pick one of two sites:
-
-- `/modern`: the clean version, one screen of tiles. The old addresses (`/about`, `/projects`, `/contact`, `/socials`) open the matching tile.
-- `/retro`: the old-internet version.
+- `/`: the modern site, one screen of tiles. The old addresses (`/about`, `/projects`, `/contact`, `/socials`) open the matching tile, and `/modern` leads here too.
+- `/retro`: the old-internet version. Visitors find it through the odd tile that doesn't fit in with the others.
 
 Where things are:
 
-- `app`: a folder for each of the three pages, with its layout and styles, plus the server actions and API routes.
-- `components`: the choice page with its two loaders, and the board. `components/cards` has one component for each tile.
-- `lib`: what the modern site says, as typed data: `projects.ts`, `skills-experiences.ts`, `school.ts`, `contact-topics.ts`, `links.ts` and `tiles.ts`. `board-layout.ts` works out where the tiles go.
-- `hooks`: the state of the board, live data and the loaders.
+- `app`: a folder for each of the two sites, with its layout and styles, plus the server actions and API routes.
+- `components`: the board, and the old-internet loader. `components/cards` has one component for each tile.
+- `lib`: what the modern site says, as typed data: `projects.ts`, `skills-experiences.ts`, `school.ts`, `contact-topics.ts`, `links.ts`, `old-internet.ts` and `tiles.ts`. `board-layout.ts` works out where the tiles go.
+- `hooks`: the state of the board, live data and the loader.
 - `homepage`: the old-internet version, in plain JavaScript. Edit `homepage/content.js` to change what it says. Links and school years come from `lib`.
 
-The weather comes from Open-Meteo, and the GitHub activity in `/modern` from github-contributions-api.jogruber.de. The contact form and the guestbook send e-mail, and need `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
+The weather comes from Open-Meteo, and the GitHub activity from github-contributions-api.jogruber.de. The contact form and the guestbook send e-mail, and need `GMAIL_USER` and `GMAIL_PASS` (see `env.example`).
 
 Run it with `npm run dev`, then open http://localhost:3000.
 

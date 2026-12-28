@@ -33,7 +33,7 @@ const projectTile = (key: ProjectKey, label = projects[key].title): TileInfo => 
     image: projects[key].images[0],
 })
 
-/** Every tile. Its key is also its address, as in /modern#picklehub. */
+/** Every tile. Its key is also its address, as in /#picklehub. */
 export const tiles: Record<TileKey, TileInfo> = {
     about: { label: "Software developer", text: "Emmanuel Aguado", color: "#141a26" },
     picklehub: projectTile("picklehub"),
@@ -57,7 +57,8 @@ export const tiles: Record<TileKey, TileInfo> = {
     linkedin: { label: "LinkedIn", text: "in", color: "#0a56a0" },
     github: { label: "GitHub", text: "Code", color: "#116329" },
     letterboxd: { label: "Letterboxd", text: "Films", color: "#8a1c5c" },
-    "old-internet": { label: "Old internet", text: "For fun", color: "#006868" },
+    /** Draws its own face, see lib/old-internet.ts */
+    "old-internet": { label: "Old internet", color: "#007070" },
 }
 
 export const tileKeys = Object.keys(tiles) as TileKey[]
@@ -161,7 +162,7 @@ export const relatedTiles: Record<TileKey, Partial<Record<TileKey, Note>>> = {
     letterboxd: {
         about: { text: "Who’s watching", label: "Emmanuel Aguado" },
         clock: { label: "Time for a film?" },
-        "old-internet": { text: "More films over there", label: "Old internet" },
+        "old-internet": { label: "Old internet" },
     },
     "old-internet": {
         about: { text: "Same person, new look", label: "Emmanuel Aguado" },

@@ -20,6 +20,7 @@ import SchoolCard from "./cards/school-card"
 import ToolsCard from "./cards/tools-card"
 import WeatherCard from "./cards/weather-card"
 import WorkCard from "./cards/work-card"
+import OldInternetFace from "./old-internet-face"
 
 /** What each tile shows once it is open. The projects share ProjectCard. */
 const cards: Partial<Record<TileKey, ComponentType>> = {
@@ -66,7 +67,11 @@ export default function Tile({ tile, board, skill }: TileProps) {
             style={tileStyle(tile, board)}
             inert={board.full && !isOpen}
         >
-            <TileFace tile={tile} open={board.open} onClick={() => openTile(tile)} />
+            {tile === "old-internet" ? (
+                <OldInternetFace open={board.open} onClick={() => openTile(tile)} />
+            ) : (
+                <TileFace tile={tile} open={board.open} onClick={() => openTile(tile)} />
+            )}
             {isOpen && (isProject(tile) ? <ProjectCard project={tile} /> : Card && <Card />)}
         </div>
     )

@@ -31,16 +31,11 @@
 .side-picture .pictures img {
     object-position: 50% 30%;
 }
-.full .side-picture .pictures,
-.full .old-internet-card .pictures {
+.full .side-picture .pictures {
     overflow: hidden;
 }
-.full .side-picture .pictures img,
-.full .old-internet-card .pictures img {
-    height: 100%;
-    object-position: 0 0;
-}
 .full .side-picture .pictures img {
+    height: 100%;
     object-position: 50% 30%;
 }
 .projects-card {

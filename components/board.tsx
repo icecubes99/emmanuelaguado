@@ -24,6 +24,7 @@ export default function Board({ children }: { children: ReactNode }) {
     const full = state?.full ?? false
 
     const openTile = useCallback((tile: TileKey) => open(tile, full), [open, full])
+    const goHome = useCallback(() => open("about", false), [open])
     const toggleFull = useCallback(() => {
         if (openKey) open(openKey, !full)
     }, [open, openKey, full])
@@ -37,11 +38,10 @@ export default function Board({ children }: { children: ReactNode }) {
         document.body.style.overflow = full ? "hidden" : ""
     }, [full])
 
-    // the tiles fly in from the middle, once. After the choice page's loader they are already in place
+    // the tiles fly in from the middle, once
     const ready = state !== null
     useEffect(() => {
         if (!ready || matchMedia("(prefers-reduced-motion: reduce)").matches) return
-        if (document.referrer === `${location.origin}/`) return
         const middleX = innerWidth / 2
         const middleY = innerHeight / 2
         board.current?.querySelectorAll<HTMLElement>(".tile").forEach((tile) => {
@@ -101,6 +101,7 @@ export default function Board({ children }: { children: ReactNode }) {
         () => ({
             full,
             openTile,
+            goHome,
             toggleFull,
             setColor,
             highlightSkill,
@@ -109,7 +110,7 @@ export default function Board({ children }: { children: ReactNode }) {
             githubActivity,
             kept,
         }),
-        [full, openTile, toggleFull, showPicture, weather, githubActivity, kept]
+        [full, openTile, goHome, toggleFull, showPicture, weather, githubActivity, kept]
     )
 
     if (!state) return <main id="board">{children}</main>

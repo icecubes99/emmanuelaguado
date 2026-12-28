@@ -6,10 +6,11 @@ const nextConfig: NextConfig = {
     // The modern site used to be five pages. Each old address now opens its tile.
     async redirects() {
         return [
-            { source: "/about", destination: "/modern#about", permanent: false },
-            { source: "/projects", destination: "/modern#projects", permanent: false },
-            { source: "/contact", destination: "/modern#contact", permanent: false },
-            { source: "/socials", destination: "/modern#linkedin", permanent: false },
+            { source: "/modern", destination: "/", permanent: false },
+            { source: "/about", destination: "/#about", permanent: false },
+            { source: "/projects", destination: "/#projects", permanent: false },
+            { source: "/contact", destination: "/#contact", permanent: false },
+            { source: "/socials", destination: "/#linkedin", permanent: false },
         ]
     },
 }

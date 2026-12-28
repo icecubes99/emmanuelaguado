@@ -4,7 +4,7 @@ import type { Metadata } from "next"
 import { preload } from "react-dom"
 
 export const metadata: Metadata = {
-    alternates: { canonical: "/modern" },
+    alternates: { canonical: "/" },
 }
 
 export default function Home() {

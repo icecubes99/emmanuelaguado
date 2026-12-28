@@ -6,6 +6,8 @@ interface BoardContextValue {
     /** The open tile fills the window */
     full: boolean
     openTile: (tile: TileKey) => void
+    /** Closes the open tile, and full screen with it, and goes back to the about tile */
+    goHome: () => void
     toggleFull: () => void
     /** Changes the colour of the whole board */
     setColor: (color: string) => void
