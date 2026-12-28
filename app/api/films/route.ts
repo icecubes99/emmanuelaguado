@@ -45,6 +45,12 @@ async function readDiary() {
 /** Visits this close together share one check, so that a busy moment doesn't flood Letterboxd */
 const SHARED_FOR = 10_000
 let check: { began: number; films: Promise<Film[]> } | undefined
+/** Vercel's servers share an answer for as long, while browsers always ask again */
+const SHARED = {
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Vercel-CDN-Cache-Control": `max-age=${SHARED_FOR / 1000}`,
+}
+const NOT_KEPT = { "Cache-Control": "no-store" }
 /** Shown when a check fails */
 let lastGood: Film[] | undefined
 
@@ -55,9 +61,12 @@ export async function GET() {
         check = { began: Date.now(), films: readDiary() }
     try {
         lastGood = await check.films
-        return NextResponse.json(lastGood)
+        return NextResponse.json(lastGood, { headers: SHARED })
     } catch (error) {
         console.error("Films:", error)
-        return lastGood ? NextResponse.json(lastGood) : NextResponse.json([], { status: 502 })
+        return NextResponse.json(lastGood ?? [], {
+            status: lastGood ? 200 : 502,
+            headers: NOT_KEPT,
+        })
     }
 }
