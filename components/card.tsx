@@ -1,14 +1,8 @@
-import type { ComponentProps, MouseEvent } from "react"
+import type { ComponentProps } from "react"
 import { useBoard, useBoardColor } from "./board-context"
 
 /** Areas with this attribute keep their own clicks: `<div {...keepClicks}>`. */
 export const keepClicks = { "data-keep-clicks": true }
-
-/** Whether a click landed on an empty part of a card, and not on something with a job of its own. */
-export function isEmptyClick(event: MouseEvent) {
-    const busy = "a, button, input, form, [role=button], [data-keep-clicks]"
-    return !(event.target as HTMLElement).closest(busy) && !String(getSelection())
-}
 
 interface CardProps extends ComponentProps<"div"> {
     /** The board takes this colour */
@@ -22,7 +16,11 @@ export function Card({ color, className = "", ...props }: CardProps) {
     return (
         <div
             className={`card ${className}`}
-            onClick={(event) => isEmptyClick(event) && toggleFull()}
+            onClick={(event) => {
+                const target = event.target as HTMLElement
+                const busy = "a, button, input, form, [role=button], [data-keep-clicks]"
+                if (!target.closest(busy) && !String(getSelection())) toggleFull()
+            }}
             {...props}
         />
     )

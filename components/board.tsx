@@ -24,7 +24,6 @@ export default function Board({ children }: { children: ReactNode }) {
     const full = state?.full ?? false
 
     const openTile = useCallback((tile: TileKey) => open(tile, full), [open, full])
-    const goHome = useCallback(() => open("about", false), [open])
     const toggleFull = useCallback(() => {
         if (openKey) open(openKey, !full)
     }, [open, openKey, full])
@@ -101,7 +100,6 @@ export default function Board({ children }: { children: ReactNode }) {
         () => ({
             full,
             openTile,
-            goHome,
             toggleFull,
             setColor,
             highlightSkill,
@@ -110,7 +108,7 @@ export default function Board({ children }: { children: ReactNode }) {
             githubActivity,
             kept,
         }),
-        [full, openTile, goHome, toggleFull, showPicture, weather, githubActivity, kept]
+        [full, openTile, toggleFull, showPicture, weather, githubActivity, kept]
     )
 
     if (!state) return <main id="board">{children}</main>

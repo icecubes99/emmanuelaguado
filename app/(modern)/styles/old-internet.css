@@ -1,4 +1,4 @@
-/* old internet: a stuck window from another time. It ignores the board's colours, type and grid */
+/* old internet: a tile like the others, but its words are in the type of an old computer */
 @font-face {
     font-family: MSS;
     src: url(https://cdn.jsdelivr.net/npm/98.css@0.1.20/fonts/converted/ms_sans_serif.woff2)
@@ -10,8 +10,24 @@
         format("woff2");
     font-weight: 700;
 }
-.odd-face,
-.old-desktop,
+.tile[data-tile="old-internet"] .face > b {
+    font-family: MSS, "MS PGothic", Osaka, Geneva, Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    word-spacing: 2px;
+    -webkit-font-smoothing: none;
+}
+.tile[data-tile="old-internet"] .face > b::after {
+    content: "_";
+    animation: blink 1.2s steps(1) infinite;
+}
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* the way there: a download window */
 .retro-loader {
     font-family: MSS, "MS PGothic", Osaka, Geneva, Arial, sans-serif;
     -webkit-font-smoothing: none;
@@ -19,27 +35,19 @@
     line-height: 1.3;
     color: #000;
 }
-.old-window-place {
-    position: relative;
-    display: block;
-}
 .old-window {
-    display: block;
     background: #d4d0c8;
     border: 2px outset #fff;
 }
-/* the copies sit on top of each other, each a step further up and to the left */
-.old-window:not(.front) {
-    position: absolute;
+.retro-loader {
+    position: fixed;
     inset: 0;
-    transform: translate(
-        calc(var(--behind) * var(--step) * -1),
-        calc(var(--behind) * var(--step) * -1)
-    );
-    transition: transform 0.25s steps(3);
-}
-.old-window.front {
-    position: relative;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: #008080;
+    font-size: 11px;
 }
 .old-window-title {
     display: flex;
@@ -77,137 +85,12 @@
     cursor: pointer;
 }
 .old-button:active,
-.old-window-title button:active,
-.odd-face:active .old-button {
+.old-window-title button:active {
     border-style: inset;
 }
-:is(.old-desktop, .retro-loader) .old-window :focus-visible:not(h2) {
+.retro-loader :focus-visible {
     outline: 1px dotted #000;
     outline-offset: -5px;
-}
-
-/* closed: it leans out of its cell, over its neighbours */
-.tile[data-tile="old-internet"]:not(.open) {
-    overflow: visible;
-    background: #008080;
-    z-index: 2;
-}
-.odd-face {
-    --step: calc(var(--u) * 0.045);
-    font-size: max(11px, calc(var(--u) * 0.082));
-}
-.odd-face .old-window-place {
-    position: absolute;
-    right: calc(var(--u) * -0.07);
-    bottom: calc(var(--u) * -0.06);
-    width: calc(var(--u) * 0.86);
-    animation: twitch 7s infinite;
-}
-.odd-face .front .old-window-body {
-    display: grid;
-    justify-items: center;
-    align-content: space-evenly;
-    height: calc(var(--u) * 0.56);
-    text-align: center;
-}
-.odd-face .old-button {
-    padding: 0 1em;
-}
-.odd-face.face:hover:not(:focus-visible)::after {
-    display: none;
-}
-.odd-face:hover {
-    --step: calc(var(--u) * 0.075);
-}
-@keyframes twitch {
-    0%,
-    92%,
-    96%,
-    100% {
-        transform: none;
-    }
-    93%,
-    95% {
-        transform: translate(-3px, 2px);
-    }
-    94% {
-        transform: translate(4px, -2px);
-    }
-}
-
-/* open: a whole old desktop */
-.old-desktop {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    background: #008080;
-    font-size: clamp(12px, calc(var(--u) * 0.1), 18px);
-    cursor: zoom-in;
-    animation: in 0.3s 0.2s steps(3) both;
-}
-.full .old-desktop {
-    cursor: zoom-out;
-}
-.old-desktop nav {
-    position: absolute;
-    left: calc(var(--u) * 0.12);
-    top: calc(var(--u) * 0.15);
-    z-index: 1;
-    display: grid;
-    gap: calc(var(--u) * 0.14);
-}
-.old-desktop nav a {
-    display: grid;
-    justify-items: center;
-    gap: 4px;
-    padding: 4px;
-    color: #fff;
-    text-decoration: none;
-}
-.old-desktop nav a:is(:hover, :focus-visible) > span:last-child {
-    background: #000080;
-    outline: 1px dotted #fff;
-}
-.old-desktop .old-window-place {
-    --step: calc(var(--u) * 0.075);
-    position: absolute;
-    right: calc(var(--u) * 0.2);
-    bottom: calc(var(--u) * 0.24);
-    width: calc(var(--u) * 2.5);
-    cursor: auto;
-}
-.full .old-desktop .old-window-place {
-    right: 50%;
-    bottom: 50%;
-    translate: 50% 50%;
-}
-.old-desktop .old-window-body {
-    display: grid;
-    gap: calc(var(--u) * 0.14);
-    padding: calc(var(--u) * 0.15);
-}
-.old-message {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: calc(var(--u) * 0.14);
-}
-.old-message h2 {
-    margin: 0 0 0.4em;
-    font:
-        700 1.9em/1.1 "Times New Roman",
-        Times,
-        serif;
-    letter-spacing: 0;
-}
-.old-buttons {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-}
-.old-buttons .old-button {
-    min-width: 5em;
-    min-height: 34px;
-    padding: 5px 12px;
 }
 .sprite {
     display: block;
@@ -215,18 +98,6 @@
 .sprite canvas {
     display: block;
     image-rendering: pixelated;
-}
-
-/* the way there: a download window */
-.retro-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    display: grid;
-    place-items: center;
-    padding: 12px;
-    background: #008080;
-    font-size: 11px;
 }
 .retro-loader .old-window {
     width: min(330px, 100%);
@@ -281,19 +152,9 @@
 .blocks i {
     background: #000080;
 }
-@media (max-width: 759px), (max-aspect-ratio: 1/1) {
-    .old-desktop .old-window-place {
-        width: calc(var(--u) * 2.75);
-        right: calc(var(--u) * 0.12);
-    }
-}
 @media (prefers-reduced-motion: reduce) {
-    .odd-face .old-window-place,
-    .old-desktop,
+    .tile[data-tile="old-internet"] .face > b::after,
     .flying {
         animation: none;
-    }
-    .old-window:not(.front) {
-        transition: none;
     }
 }

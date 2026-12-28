@@ -57,7 +57,7 @@ export const tiles: Record<TileKey, TileInfo> = {
     linkedin: { label: "LinkedIn", text: "in", color: "#0a56a0" },
     github: { label: "GitHub", text: "Code", color: "#116329" },
     letterboxd: { label: "Letterboxd", text: "Films", color: "#8a1c5c" },
-    /** Draws its own face, see lib/old-internet.ts */
+    /** Its large line changes with the open tile, see lib/old-internet.ts */
     "old-internet": { label: "Old internet", color: "#007070" },
 }
 

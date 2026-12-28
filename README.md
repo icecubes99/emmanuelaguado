@@ -9,7 +9,7 @@
 ## 🖥️ About this version
 
 - `/`: the modern site, one screen of tiles. The old addresses (`/about`, `/projects`, `/contact`, `/socials`) open the matching tile, and `/modern` leads here too.
-- `/retro`: the old-internet version. Visitors find it through the odd tile that doesn't fit in with the others.
+- `/retro`: the old-internet version. Visitors find it through the tile whose words are in old computer type.
 
 Where things are:
 

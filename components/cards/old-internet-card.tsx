@@ -1,26 +1,11 @@
 import { useEffect, useState, type MouseEvent } from "react"
-import { shortcuts, windowTexts } from "@/lib/old-internet"
+import { shortcuts } from "@/lib/old-internet"
 import { tiles } from "@/lib/tiles"
-import { useBoard, useBoardColor } from "../board-context"
-import { isEmptyClick } from "../card"
-import OldWindow from "../old-window"
-import PixelSprite from "../pixel-sprite"
+import { Card, CardHeading, CardLink, CardPicture } from "../card"
 import RetroLoader from "../retro-loader"
 
-/** An old desktop with a window that would rather you said yes. */
 export default function OldInternetCard() {
-    const { full, goHome, toggleFull } = useBoard()
-    const [refusals, setRefusals] = useState(0)
     const [destination, setDestination] = useState("")
-    useBoardColor(tiles["old-internet"].color)
-
-    const { title, text } = windowTexts[refusals]
-    const gaveUp = refusals === windowTexts.length - 1
-    useEffect(() => {
-        if (!gaveUp) return
-        const timer = setTimeout(goHome, 1400)
-        return () => clearTimeout(timer)
-    }, [gaveUp, goHome])
 
     // the browser can bring this page back as it was left, with the loader on it
     useEffect(() => {
@@ -29,59 +14,39 @@ export default function OldInternetCard() {
         return () => removeEventListener("pageshow", onShow)
     }, [])
 
-    const visit = (event: MouseEvent<HTMLAnchorElement>) => {
+    const visit = (event: MouseEvent<HTMLElement>) => {
         // leave new tabs and new windows to the browser
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        const link = (event.target as HTMLElement).closest("a")
+        if (!link) return
         event.preventDefault()
-        setDestination(event.currentTarget.getAttribute("href")!)
+        setDestination(link.getAttribute("href")!)
     }
 
     return (
-        <div className="old-desktop" onClick={(event) => isEmptyClick(event) && toggleFull()}>
-            <nav aria-label="Shortcuts to the old internet version">
-                {shortcuts.map(({ sprite, name, href }) => (
-                    <a key={name} href={href} onClick={visit}>
-                        <PixelSprite name={sprite} scale={2} />
-                        <span>{name}</span>
-                    </a>
-                ))}
-            </nav>
-            <OldWindow
-                trail={4 + refusals * 2}
-                title={
-                    <>
-                        <span>emman.exe</span>
-                        <button
-                            aria-label={full ? "Back to the board" : "Full screen"}
-                            onClick={toggleFull}
-                        >
-                            □
-                        </button>
-                        <button aria-label="Close" onClick={goHome}>
-                            ×
-                        </button>
-                    </>
-                }
-            >
-                <span className="old-message" aria-live="polite">
-                    <PixelSprite name="pc" scale={3} />
-                    <span>
-                        <h2 tabIndex={-1}>{title}</h2>
-                        <span>{text}</span>
-                    </span>
-                </span>
-                {!gaveUp && (
-                    <span className="old-buttons">
-                        <a className="old-button" href="/retro" onClick={visit}>
-                            Take me there
-                        </a>
-                        <button className="old-button" onClick={() => setRefusals(refusals + 1)}>
-                            No
-                        </button>
-                    </span>
-                )}
-            </OldWindow>
+        <>
+            <Card color={tiles["old-internet"].color} className="picture-card old-internet-card">
+                <div className="info">
+                    <CardHeading>Old internet</CardHeading>
+                    <p>There’s another version of this site. I just wanted to make it for fun.</p>
+                    <div className="actions" onClick={visit}>
+                        <CardLink href="/retro">Take me there</CardLink>
+                        {shortcuts.map(({ name, href }) => (
+                            <CardLink key={name} href={href}>
+                                {name}
+                            </CardLink>
+                        ))}
+                    </div>
+                </div>
+                <div className="pictures">
+                    <CardPicture
+                        name="old"
+                        alt="The old-internet version of the site"
+                        className="shown"
+                    />
+                </div>
+            </Card>
             {destination && <RetroLoader href={destination} onCancel={() => setDestination("")} />}
-        </div>
+        </>
     )
 }
