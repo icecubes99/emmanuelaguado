@@ -1,0 +1,39 @@
+/* The page for a wrong address: one open tile that fills the window */
+.missing {
+    position: fixed;
+    inset: clamp(8px, 1.2vw, 20px);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: clamp(24px, 4vw, 56px);
+    background: var(--a);
+    color: #fff;
+}
+.missing h1 {
+    margin: 0;
+    font-weight: 250;
+    font-size: clamp(40px, 8vw, 112px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+.missing p {
+    margin: 0;
+    max-width: 40ch;
+    font-size: clamp(17px, 1.5vw, 21px);
+}
+.missing a {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid #fff;
+    color: #fff;
+    text-decoration: none;
+}
+.missing a:hover {
+    background: #fff;
+    color: var(--a);
+}
