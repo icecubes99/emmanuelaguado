@@ -1,7 +1,5 @@
 import type { PointerEvent, ReactNode } from "react"
 
-export const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
-
 /** An hour as 09:00. */
 export const hourName = (hour: number) => `${String(hour).padStart(2, "0")}:00`
 

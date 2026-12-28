@@ -1,4 +1,18 @@
-/* weather: the temperature by the hour */
+/* weather: the temperature by the hour. An unseen slider over it does the picking */
+.hour-band input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: crosshair;
+    touch-action: pan-y;
+}
+.hour-band:has(input:focus-visible) {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+}
 .hour-columns {
     flex: 1;
     min-height: 0;

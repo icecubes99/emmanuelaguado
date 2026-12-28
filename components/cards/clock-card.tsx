@@ -1,12 +1,11 @@
-import { useState } from "react"
 import { useNow } from "@/hooks/use-now"
 import { manilaMinutes, manilaTime } from "@/lib/manila-time"
 import { tiles } from "@/lib/tiles"
 import { Card, CardHeading } from "../card"
-import HourBand, { hourName, HOURS } from "../hour-band"
 
 const DAY = 24 * 60
 const MANILA_OFFSET = 8 * 60
+const HOURS = Array.from({ length: 24 }, (_, hour) => hour)
 
 const isDaytime = (hour: number) => hour >= 6 && hour < 18
 
@@ -26,55 +25,48 @@ function comparison(minutes: number, ahead: number) {
     return `${clock(theirs.minutes)} where you are${otherDay}.`
 }
 
+interface DayRowProps {
+    /** Whose day it is */
+    name?: string
+    hours: number[]
+    /** The column of the current hour */
+    current: number
+}
+
 /** One day in 24 cells, light while the sun is up. */
-function DayRow({ name, hours, picked }: { name: string; hours: number[]; picked: number }) {
+function DayRow({ name, hours, current }: DayRowProps) {
     return (
-        <div className="day-row" aria-hidden="true">
+        <div className="day-row">
             {hours.map((hour, i) => (
                 <i
                     key={i}
-                    className={i === picked ? "picked" : isDaytime(hour) ? "daytime" : undefined}
+                    className={i === current ? "current" : isDaytime(hour) ? "daytime" : undefined}
                 >
-                    {(i === picked || (i % 3 === 0 && Math.abs(i - picked) > 1)) && hour}
+                    {(i === current || (i % 3 === 0 && Math.abs(i - current) > 1)) && hour}
                 </i>
             ))}
-            <span>{name}</span>
+            {name && <span>{name}</span>}
         </div>
     )
 }
 
-/** My time, and my day laid over the visitor's. */
+/** My time and my day, laid over the visitor's if theirs is different. */
 export default function ClockCard() {
     const now = useNow()
-    const [picked, setPicked] = useState<number | null>(null)
-    const minutesNow = manilaMinutes(now)
-    const minutes = picked === null ? minutesNow : picked * 60
-    const hour = Math.floor(minutes / 60)
+    const minutes = manilaMinutes(now)
+    const current = Math.floor(minutes / 60)
     /** How many minutes I am ahead of the visitor */
     const ahead = MANILA_OFFSET + now.getTimezoneOffset()
-    const text = comparison(minutes, ahead)
+    const theirHours = HOURS.map((mine) => Math.floor(visitorTime(mine * 60, ahead).minutes / 60))
     return (
         <Card color={tiles.clock.color} className="clock-card">
             <CardHeading>My time</CardHeading>
-            <div className="big-text">{picked === null ? manilaTime(now) : hourName(picked)}</div>
-            <p>{text}</p>
-            <HourBand
-                label="Hour of my day"
-                hour={hour}
-                meaning={`${clock(minutes)} for me. ${text}`}
-                onPick={setPicked}
-            >
-                <DayRow name="Me" hours={HOURS} picked={hour} />
-                {ahead !== 0 && (
-                    <DayRow
-                        name="You"
-                        hours={HOURS.map((mine) =>
-                            Math.floor(visitorTime(mine * 60, ahead).minutes / 60)
-                        )}
-                        picked={hour}
-                    />
-                )}
-            </HourBand>
+            <div className="big-text">{manilaTime(now)}</div>
+            <p>{comparison(minutes, ahead)}</p>
+            <div className="hour-band" aria-hidden="true">
+                <DayRow name={ahead ? "Me" : undefined} hours={HOURS} current={current} />
+                {ahead !== 0 && <DayRow name="You" hours={theirHours} current={current} />}
+            </div>
         </Card>
     )
 }

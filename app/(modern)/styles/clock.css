@@ -1,4 +1,4 @@
-/* A day in 24 columns, across the clock and the weather. An unseen slider over it does the picking */
+/* A day in 24 columns, across the clock and the weather */
 .clock-card,
 .weather-card {
     padding-bottom: 0;
@@ -17,21 +17,6 @@
     display: flex;
     flex-direction: column;
 }
-.hour-band input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: crosshair;
-    touch-action: pan-y;
-}
-.hour-band:has(input:focus-visible) {
-    outline: 3px solid #fff;
-    outline-offset: -3px;
-}
-
 /* clock: my day over the visitor's */
 .day-row {
     position: relative;
@@ -52,7 +37,7 @@
 .day-row i.daytime {
     background: #ffffff2e;
 }
-.day-row i.picked {
+.day-row i.current {
     background: #fff;
     color: var(--a);
 }
