@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import type { Film } from "@/hooks/use-live-data"
 import { ProjectURLs } from "@/lib/links"
 
-// The last films in my public Letterboxd diary. The answer is kept for 3 hours.
+// The last films in my public Letterboxd diary. The answer is kept for 5 minutes.
 const FEED = `${ProjectURLs.OwnLetterboxd}rss/`
 
 const entities: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }
@@ -37,7 +37,7 @@ export const dynamic = "force-dynamic"
 export async function GET() {
     try {
         const res = await fetch(FEED, {
-            next: { revalidate: 3 * 3600 },
+            next: { revalidate: 300 },
             signal: AbortSignal.timeout(8000),
         })
         if (!res.ok) throw new Error(`Letterboxd answered ${res.status}`)
