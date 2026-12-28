@@ -21,8 +21,13 @@ export const metadata: Metadata = {
     ],
     authors: [{ name: "Emmanuel Aguado", url: "https://emmanuelaguado.dev" }],
     creator: "Emmanuel Aguado",
+    // browsers keep an icon by its address: raise the number when the picture changes
     icons: {
-        icon: "/icon.png",
+        icon: [
+            { url: "/icon-modern.png?v=2", sizes: "96x96", type: "image/png" },
+            { url: "/icon.svg?v=2", type: "image/svg+xml" },
+        ],
+        apple: { url: "/apple-touch-icon.png?v=2", sizes: "180x180" },
     },
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://emmanuelaguado.dev"),
     alternates: {

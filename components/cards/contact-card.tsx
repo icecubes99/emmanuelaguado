@@ -1,5 +1,5 @@
-import { useRef, useState, type CSSProperties, type FormEvent } from "react"
-import { submitContactForm } from "@/app/actions/submit-contact-form"
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react"
+import { openContactForm, submitContactForm } from "@/app/actions/submit-contact-form"
 import { useNow } from "@/hooks/use-now"
 import { contactTopics } from "@/lib/contact-topics"
 import { manilaTime } from "@/lib/manila-time"
@@ -7,6 +7,16 @@ import { useKept } from "../board-context"
 import { Card, CardHeading } from "../card"
 
 const emptyDraft = { topic: 0, name: "", message: "", email: "" }
+/** What the button says after a try */
+const answers = {
+    sent: "Sent. Thank you!",
+    failed: "That didn’t send. Try again, or message me on LinkedIn",
+    "too-fast": "That was quick. Wait a few seconds, then press Send again",
+    expired: "Please press Send once more in a few seconds",
+    links: "Too many links. Take some out, then press Send again",
+    repeated: "You already sent me that one. Thank you!",
+    "too-many": "That’s a lot of messages. Please come back in a while",
+}
 type Field = "name" | "message" | "email"
 
 /** A letter with blanks to fill in. The draft is still there after a look at another tile. */
@@ -15,6 +25,14 @@ export default function ContactCard() {
     const [status, setStatus] = useState("")
     const [sending, setSending] = useState(false)
     const form = useRef<HTMLFormElement>(null)
+    // sending needs a ticket from the server, which keeps bots out
+    const ticket = useRef("")
+    const getTicket = async () => {
+        ticket.current = await openContactForm().catch(() => "")
+    }
+    useEffect(() => {
+        getTicket()
+    }, [])
     const time = manilaTime(useNow())
     const topic = contactTopics[draft.topic]
 
@@ -52,18 +70,19 @@ export default function ContactCard() {
         }
         setSending(true)
         setStatus("Sending")
-        const sent = await submitContactForm({
+        const answer = await submitContactForm({
             name: draft.name,
             email: draft.email,
             topic: topic.name,
             message: draft.message,
             website: element("website").value,
-        }).catch(() => false)
+            ticket: ticket.current,
+        }).catch(() => "failed" as const)
+        // a ticket works once
+        if (answer === "sent" || answer === "expired") await getTicket()
         setSending(false)
-        if (sent) setDraft({ ...draft, message: "" })
-        setStatus(
-            sent ? "Sent. Thank you!" : "That didn’t send. Try again, or message me on LinkedIn"
-        )
+        if (answer === "sent") setDraft({ ...draft, message: "" })
+        setStatus(answers[answer])
     }
 
     return (

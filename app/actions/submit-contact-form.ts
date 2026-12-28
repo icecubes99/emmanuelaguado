@@ -1,7 +1,8 @@
 "use server"
 
-import nodemailer from "nodemailer"
 import { z } from "zod"
+import { newTicket, sendNote, type Answer } from "@/lib/send-note"
+import { visitorAddress } from "@/lib/visitor"
 
 const Message = z.object({
     name: z.string().trim().min(1).max(100),
@@ -9,34 +10,27 @@ const Message = z.object({
     topic: z.string().trim().max(60).default(""),
     message: z.string().trim().min(1).max(5000),
     website: z.string().default(""),
+    ticket: z.string().max(200).default(""),
 })
 
-/** Sends a message from the Contact tile to Emman's inbox. Nothing is stored. */
-export async function submitContactForm(input: Record<string, unknown>): Promise<boolean> {
-    const parsed = Message.safeParse(input)
-    if (!parsed.success) return false
-    const { name, email, topic, message, website } = parsed.data
-    if (website) return true // hidden field: only bots fill it in
+/** The Contact card asks for this when it opens. See lib/spam-guard.ts. */
+export async function openContactForm(): Promise<string> {
+    return newTicket()
+}
 
-    const { GMAIL_USER, GMAIL_PASS } = process.env
-    if (!GMAIL_USER || !GMAIL_PASS) {
-        console.error("Contact form: GMAIL_USER and GMAIL_PASS are not set")
-        return false
-    }
-    const from = name.replace(/\s+/g, " ")
-    try {
-        await nodemailer
-            .createTransport({ service: "gmail", auth: { user: GMAIL_USER, pass: GMAIL_PASS } })
-            .sendMail({
-                from: GMAIL_USER,
-                to: GMAIL_USER,
-                replyTo: email,
-                subject: `Portfolio: ${from}, about ${topic.replace(/\s+/g, " ") || "something"}`,
-                text: `${message}\n\nFrom: ${from}\nE-mail: ${email}`,
-            })
-        return true
-    } catch (error) {
-        console.error("Contact form:", error)
-        return false
-    }
+/** Sends a message from the Contact card to Emman's inbox. Nothing is stored. */
+export async function submitContactForm(input: Record<string, unknown>): Promise<Answer> {
+    const parsed = Message.safeParse(input)
+    if (!parsed.success) return "failed"
+    const { name, email, topic, message, website, ticket } = parsed.data
+    if (website) return "sent" // hidden field: only bots fill it in
+    return sendNote({
+        ticket,
+        visitor: await visitorAddress(),
+        words: `${name} ${message}`,
+        linksAllowed: 2, // someone with work to offer may link to it
+        replyTo: email,
+        subject: `Portfolio: ${name}, about ${topic || "something"}`,
+        text: `${message}\n\nFrom: ${name}\nE-mail: ${email}`,
+    })
 }

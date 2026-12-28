@@ -176,16 +176,11 @@ export const TET = {
     TOP: 20,
     LOCK: 30,
     RESETS: 15,
-    GOAL: [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 24, 26, 28, 30],
-    SEC: [
-        1, 0.643, 0.404, 0.249, 0.15, 0.088, 0.0505, 0.0283, 0.0155, 0.00827, 0.00431, 0.00219,
-        0.00108, 0.00052,
-    ],
-    PTS: {
-        "": [0, 100, 300, 500, 800],
-        mini: [100, 200, 400, 800, 1600],
-        full: [400, 800, 1200, 1600, 2600],
-    },
+    // points for 0 to 4 rows at once, times the level
+    PTS: [0, 100, 300, 500, 800],
+    // the level goes up by one for every ten rows, and for every two minutes
+    ROWS: 10,
+    FRAMES: 7200,
 }
 for (const k in TET.S) {
     const r = [TET.S[k]]
@@ -197,9 +192,8 @@ for (const k in TET.S) {
     TET.ROT[k] = r
 }
 export class Tetris {
-    constructor(mode, hand, rnd = Math.random) {
+    constructor(hand, rnd = Math.random) {
         Object.assign(this, {
-            mode,
             hand,
             rnd,
             b: Array.from({ length: TET.H }, () => Array(TET.W).fill("")),
@@ -209,12 +203,8 @@ export class Tetris {
             score: 0,
             lines: 0,
             level: 1,
-            togo: TET.GOAL[0],
-            combo: -1,
-            b2b: 0,
             pieces: 0,
             frame: 0,
-            over: "",
             ev: [],
             dir: 0,
             l: false,
@@ -264,23 +254,18 @@ export class Tetris {
             acc: 0,
             lock: 0,
             resets: 0,
-            spin: "",
         })
         if (this.hit(k, 0, p.x, p.y)) {
             if (cleared) while (p.y > 0 && this.hit(k, 0, p.x, p.y)) p.y--
-            if (this.hit(k, 0, p.x, p.y)) {
-                if (this.mode === "zen") {
-                    this.b.forEach((r) => r.fill(""))
-                    this.combo = -1
-                    this.b2b = 0
-                    this.ev.push(["wipe"])
-                } else {
-                    this.p = null
-                    this.over = "top"
-                    this.ev.push(["over"])
-                }
-            }
+            if (this.hit(k, 0, p.x, p.y)) this.fresh()
         }
+    }
+    /** The pile reached the top: empty the board and begin again, slowly. */
+    fresh() {
+        this.ev.push(["fresh", this.score, this.lines, this.level])
+        this.b.forEach((r) => r.fill(""))
+        this.score = this.lines = this.frame = 0
+        this.level = 1
     }
     ground() {
         const p = this.p
@@ -301,7 +286,6 @@ export class Tetris {
         const p = this.p
         if (!p || this.hit(p.k, p.r, p.x + d, p.y)) return false
         p.x += d
-        p.spin = ""
         this.touch()
         this.ev.push(["move"])
         return true
@@ -319,31 +303,10 @@ export class Tetris {
                 p.r = to
                 this.fell()
                 this.touch()
-                p.spin = this.spin(
-                    (((id === "23" || id === "03") && x === 1) ||
-                        ((id === "21" || id === "01") && x === -1)) &&
-                        y === 2
-                )
-                this.ev.push(["turn", p.spin])
+                this.ev.push(["turn"])
                 return true
             }
         return false
-    }
-    spin(big) {
-        const p = this.p,
-            f = (x, y) => x < 0 || x >= TET.W || y >= TET.H || (y >= 0 && !!this.b[y][x])
-        if (p.k === "T") {
-            const c = [f(p.x, p.y), f(p.x + 2, p.y), f(p.x + 2, p.y + 2), f(p.x, p.y + 2)]
-            if (c.filter(Boolean).length >= 3)
-                return big || (c[p.r] && c[(p.r + 1) % 4]) ? "full" : "mini"
-        }
-        return this.mode === "zen" &&
-            this.hit(p.k, p.r, p.x - 1, p.y) &&
-            this.hit(p.k, p.r, p.x + 1, p.y) &&
-            this.hit(p.k, p.r, p.x, p.y - 1) &&
-            this.ground()
-            ? "mini"
-            : ""
     }
     fell() {
         const p = this.p
@@ -365,7 +328,6 @@ export class Tetris {
         const p = this.p
         if (!p) return
         const y = this.ghost()
-        if (y > p.y) p.spin = ""
         this.score += 2 * (y - p.y)
         p.y = y
         this.ev.push(["hard"])
@@ -390,41 +352,21 @@ export class Tetris {
             this.b.splice(y, 1)
             this.b.unshift(Array(TET.W).fill(""))
         }
-        let s = TET.PTS[p.spin][n]
-        const hard = n === 4 || (!!p.spin && n > 0),
-            clear = n > 0 && this.b.every((r) => !r.some(Boolean))
-        if (n) {
-            this.combo++
-            if (hard) {
-                this.b2b++
-                if (this.b2b > 1) s *= 1.5
-            } else this.b2b = 0
-            s += 50 * this.combo
-            if (clear) s += 3500
-        } else this.combo = -1
-        this.score += s * (this.mode === "blitz" ? this.level : 1)
+        this.score += TET.PTS[n] * this.level
         this.lines += n
         this.p = null
-        this.ev.push(["lock"])
-        if (n || p.spin)
-            this.ev.push(["clear", n, p.spin, p.k, hard ? this.b2b - 1 : 0, this.combo, clear])
-        if (this.mode === "blitz") {
-            this.togo -= n
-            while (this.togo <= 0) {
-                this.level++
-                this.togo += TET.GOAL[Math.min(this.level, 14) - 1]
-                this.ev.push(["level"])
-            }
-        }
-        if (this.mode === "40l" && this.lines >= 40) {
-            this.over = "done"
-            this.ev.push(["done"])
-            return
-        }
+        if (n) this.ev.push(["clear", n])
+        this.climb()
         this.spawn(this.next(), n > 0)
     }
+    climb() {
+        const level = 1 + Math.floor(this.lines / TET.ROWS + this.frame / TET.FRAMES)
+        if (level > this.level) this.ev.push(["level", level])
+        this.level = level
+    }
+    /** Rows a piece falls in a frame: one in 0.85 seconds at first, 8% quicker each level, up to 20 a second. */
     grav() {
-        const g = this.mode === "blitz" ? 1 / (60 * TET.SEC[Math.min(this.level, 14) - 1]) : 0.02
+        const g = 1 / (60 * Math.max(0.05, 0.85 * 0.92 ** (this.level - 1)))
         return this.down
             ? this.hand.sdf > 40
                 ? 99
@@ -432,7 +374,6 @@ export class Tetris {
             : g
     }
     press(a) {
-        if (this.over) return
         if (a === "left" || a === "right") {
             this[a[0]] = true
             this.dir = a === "left" ? -1 : 1
@@ -476,15 +417,14 @@ export class Tetris {
         }
     }
     step() {
-        if (this.over) return
         this.frame++
+        this.climb()
         this.charge()
         const p = this.p
         p.acc += this.grav()
         while (p.acc >= 1 && !this.ground()) {
             p.acc--
             p.y++
-            p.spin = ""
             p.lock = 0
             this.fell()
             if (this.down) this.score++
@@ -493,10 +433,6 @@ export class Tetris {
             p.acc = 0
             p.lock++
             if (p.lock > TET.LOCK || p.resets >= TET.RESETS) this.place()
-        }
-        if (this.mode === "blitz" && this.frame >= 7200 && !this.over) {
-            this.over = "done"
-            this.ev.push(["done"])
         }
     }
 }

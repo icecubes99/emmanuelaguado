@@ -213,6 +213,21 @@ const M = {
         ".PPPPDPPPPDPPPPD.",
         ".PDDDDPDDDDPDDDD.",
     ],
+    gem: [
+        "....KKKKKKKK....",
+        "...KWCCCCCCSK...",
+        "..KWWCCCCCCSSK..",
+        ".KWWWWCCCCSSSSK.",
+        "KCCCCKKKKKKBBBBK",
+        "KCCCCCWCCBBBBBBK",
+        ".KCCCCWCCBBBBBK.",
+        "..KCCCCCCBBBBK..",
+        "...KCCCCCBBBK...",
+        "....KCCCCBBK....",
+        ".....KCCCBK.....",
+        "......KCBK......",
+        ".......KK.......",
+    ],
     heart: [
         ".RR...RR.",
         "RWRR.RRRR",
@@ -307,10 +322,55 @@ function fire(c) {
             x.fillRect(i % w, (i / w) | 0, 1, 1)
         }
 }
+// Film posters get the look of the other pictures: 6 shades of each colour, mixed with a pattern of dots.
+const DOTS = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+function dither(c) {
+    const x = c.getContext("2d"),
+        picture = x.getImageData(0, 0, c.width, c.height),
+        d = picture.data
+    for (let i = 0; i < d.length; i++) {
+        if (i % 4 === 3) continue
+        const X = (i >> 2) % c.width,
+            Y = ((i >> 2) / c.width) | 0,
+            dot = (DOTS[(Y % 4) * 4 + (X % 4)] / 16 - 0.47) * 0.7
+        d[i] = Math.round(d[i] / 51 + dot) * 51
+    }
+    x.putImageData(picture, 0, 0)
+}
+function poster(c) {
+    const picture = new Image()
+    picture.onload = () => {
+        const x = c.getContext("2d")
+        x.imageSmoothingQuality = "high"
+        x.drawImage(picture, 0, 0, c.width, c.height)
+        dither(c)
+    }
+    // the plain poster is better than an empty box
+    picture.onerror = () => {
+        const { width, height } = c
+        const plain = Object.assign(new Image(width, height), { alt: c.ariaLabel ?? "" })
+        plain.src = c.dataset.poster
+        c.replaceWith(plain)
+    }
+    picture.src = `/_next/image?url=${encodeURIComponent(c.dataset.poster)}&w=128&q=75`
+}
+// posters load once they come into view
+let watcher
+const whenSeen = (c) => {
+    watcher ??= new IntersectionObserver((seen) => {
+        for (const { isIntersecting, target } of seen)
+            if (isIntersecting) {
+                watcher.unobserve(target)
+                poster(target)
+            }
+    })
+    watcher.observe(c)
+}
 PX.paint = () => {
     for (const c of document.querySelectorAll("canvas.px:not([data-k])")) {
         c.dataset.k = 1
-        if (c.dataset.s) sprite(c)
+        if (c.dataset.poster) whenSeen(c)
+        else if (c.dataset.s) sprite(c)
         else if ("d" in c.dataset) durian(c)
         else if ("b" in c.dataset) block(c)
         else if ("f" in c.dataset) for (let i = 0; i < 14; i++) fire(c)

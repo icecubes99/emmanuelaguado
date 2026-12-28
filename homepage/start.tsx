@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect } from "react"
-import { signGuestbook } from "@/app/actions/sign-guestbook"
+import { openGuestbook, signGuestbook } from "@/app/actions/sign-guestbook"
 import { start } from "./app"
 
 /** Wakes the page up once the server-drawn HTML is on screen. */
-export default function Homepage() {
+export default function Start() {
     useEffect(() => {
-        start(signGuestbook)
+        start(openGuestbook, signGuestbook)
     }, [])
     return null
 }

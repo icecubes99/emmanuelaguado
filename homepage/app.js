@@ -2,10 +2,34 @@
 import { FORT } from "./content"
 import { PX } from "./pixels"
 import { GM } from "./game"
-import { PG, T, NOW, mix, proj, find, by, pic, im, esc, wx, wxTable, setForecast } from "./pages"
+import {
+    T,
+    LIVE,
+    NOW,
+    mix,
+    draw,
+    titleOf,
+    address,
+    withAddresses,
+    pic,
+    im,
+    wx,
+    wxTable,
+    setForecast,
+} from "./pages"
+import { setFilms } from "./films"
+import { press as pressAd } from "./ads"
 const MAIL = "aguado.emman@gmail.com"
+const HOME = "Emmanuel Aguado | Software Developer"
 let started = false
-export function start(signGuestbook) {
+const REFUSED = {
+    "too-fast": "That was very quick. Please wait a few seconds and press Sign again.",
+    expired: "This page was open for a while. Please press Sign again.",
+    links: "Please leave out the links, then press Sign again.",
+    repeated: "You already sent me that one. Thank you!",
+    "too-many": "That is a lot of notes. Please come back in a while.",
+}
+export function start(openGuestbook, signGuestbook) {
     if (started) return
     started = true
     const $ = (i) => document.getElementById(i),
@@ -46,8 +70,9 @@ export function start(signGuestbook) {
 
     let cur
     function tab(t) {
-        $("ns").innerHTML =
-            mix(...T[t]) + `<a href="#picklehub">${im("s_pkh1", 112, 72)}PickleHub</a>`
+        $("ns").innerHTML = withAddresses(
+            mix(...T[t]()) + `<a href="#picklehub">${im("s_pkh1", 112, 72)}PickleHub</a>`
+        )
         for (const b of $("tb").children) b.setAttribute("aria-selected", b.dataset.t === t)
     }
     const clock = () => {
@@ -60,54 +85,74 @@ export function start(signGuestbook) {
             })
     }
     setInterval(clock, 5000)
-    function show(first) {
-        let h
+    /** The name of the page in the address bar. Old links, like /retro#films, go to their new address. */
+    function here() {
+        let hash = ""
         try {
-            h = decodeURIComponent(location.hash.slice(1))
-        } catch {
-            h = ""
+            hash = decodeURIComponent(location.hash.slice(1))
+        } catch {}
+        if (hash.startsWith("find-")) return hash
+        if (hash && hash !== "mail") {
+            if (hash === "space" || hash === "stacker") hash = "tetris"
+            location.replace(address(hash))
+            return hash
         }
-        if (h === "mail") {
-            if (!cur) render("top")
-            mail()
-            return
-        }
-        render(h || "top")
-        if (!first) {
-            if (innerWidth <= 900) main.scrollIntoView()
-            main.focus({ preventScroll: true })
-        }
+        return location.pathname.split("/")[2] || "top"
     }
+    function show(first) {
+        const name = here()
+        // opening or closing the e-mail window leaves the page as it is
+        if (name !== cur) {
+            render(name)
+            if (!first) {
+                if (innerWidth <= 900) main.scrollIntoView()
+                main.focus({ preventScroll: true })
+            }
+        }
+        if (location.hash === "#mail") mail()
+        else $("mw")?.remove()
+    }
+    function go(link) {
+        cur = null
+        if (link !== location.pathname + location.hash) history.pushState(null, "", link)
+        show()
+    }
+    addEventListener("popstate", () => show())
+    // moving between pages without loading the whole site again
+    addEventListener("click", (e) => {
+        const a = e.target.closest("a")
+        if (!a || a.target || a.hash === "#mail" || a.origin !== location.origin) return
+        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+            return
+        if (!/^\/retro(\/|$)/.test(a.pathname)) return
+        e.preventDefault()
+        go(a.pathname + a.hash)
+    })
     function render(h) {
-        if (h === "space" || h === "stacker") h = "tetris"
         cur = h
-        const p = by(h)
         GM.stop()
-        main.innerHTML = h.startsWith("find-")
-            ? find(h.slice(5))
-            : p
-              ? proj(p)
-              : PG[h]
-                ? PG[h]()
-                : `<div class="pg"><h1>${esc(h[0].toUpperCase() + h.slice(1))}</h1><div class="uc"></div>${PX.fire(150)}<p><b>Under construction!</b> Nothing lives here yet.</p><div class="uc"></div><a href="#top">&lt;&lt; Back to top page</a></div>`
+        main.innerHTML = draw(h)
+        document.title = h === "top" ? HOME : `${titleOf(h)} | Emmanuel Aguado`
         main.scrollTop = 0
         if ($("tb")) tab("Topics")
         clock()
         PX.paint()
         if (h === "tetris") GM.start()
+        if (h === "guestbook") getTicket()
         for (const a of $("left").querySelectorAll("a"))
-            a.toggleAttribute("aria-current", a.hash === "#" + h)
+            a.toggleAttribute("aria-current", a.getAttribute("href") === address(h))
     }
-    addEventListener("hashchange", () => show())
     $("sf").onsubmit = (e) => {
         e.preventDefault()
         const q = $("q").value.trim()
-        if (q) location.hash = "find-" + encodeURIComponent(q)
+        if (q) go(address("find-" + encodeURIComponent(q)))
     }
     main.addEventListener("click", (e) => {
         const t = e.target.closest("[data-t]"),
             g = e.target.closest("[data-g]")
+        const a = e.target.closest("[data-ad]")
         if (t) tab(t.dataset.t)
+        if (a) pressAd(a.dataset.ad, a)
         if (e.target.id === "fb") $("fo").textContent = FORT[(Math.random() * FORT.length) | 0]
         if (e.target.id === "en") {
             e.preventDefault()
@@ -124,6 +169,12 @@ export function start(signGuestbook) {
             for (const b of g.parentNode.children) b.setAttribute("aria-pressed", b === g)
         }
     })
+    // signing needs a ticket from the server, which keeps bots out
+    let ticket = ""
+    const getTicket = () =>
+        openGuestbook()
+            .catch(() => "")
+            .then((t) => (ticket = t))
     main.addEventListener("submit", async (e) => {
         if (e.target.id !== "gf") return
         e.preventDefault()
@@ -132,13 +183,18 @@ export function start(signGuestbook) {
             say = $("gs2")
         b.disabled = true
         say.textContent = "Sending..."
-        const ok = await signGuestbook(Object.fromEntries(new FormData(f))).catch(() => false)
+        const answer = await signGuestbook({
+            ...Object.fromEntries(new FormData(f)),
+            ticket,
+        }).catch(() => "failed")
+        if (answer === "expired") await getTicket()
         if (!f.isConnected) return
         b.disabled = false
-        if (ok) {
+        if (answer === "sent") {
             f.remove()
             say.innerHTML = "<br><b>Thank you!</b> I will read it soon."
-        } else
+        } else if (REFUSED[answer]) say.textContent = REFUSED[answer]
+        else
             say.innerHTML = `<br><b>Oh no, that did not send.</b> Please write to <a href="mailto:${MAIL}">${MAIL}</a> instead.`
     })
     function drag(el, h, box) {
@@ -183,7 +239,7 @@ export function start(signGuestbook) {
             back = () => {
                 w.remove()
                 if (location.hash === "#mail")
-                    history.length > 1 ? history.back() : (location.hash = "top")
+                    history.length > 1 ? history.back() : go(location.pathname)
             }
         w.id = "mw"
         w.className = "win"
@@ -210,9 +266,18 @@ export function start(signGuestbook) {
         month: "long",
         day: "numeric",
     })
-    document.querySelector(".bar").onclick = (e) => {
+    const bar = document.querySelector(".bar"),
+        size = (z) => {
+            main.style.zoom = z
+            for (const b of bar.querySelectorAll("[data-z]"))
+                b.setAttribute("aria-pressed", b.dataset.z === z)
+        }
+    size(store.get("eo_z", "1") === "1.25" ? "1.25" : "1")
+    bar.onclick = (e) => {
         const z = e.target.dataset.z
-        if (z) main.style.zoom = z
+        if (!z) return
+        size(z)
+        store.set("eo_z", z)
     }
     PX.start()
     GM.init()
@@ -226,5 +291,15 @@ export function start(signGuestbook) {
             for (const e of main.querySelectorAll("[data-wx]"))
                 e.innerHTML = e.dataset.wx === "table" ? wxTable() : wx()
             PX.paint()
+        })
+    fetch("/api/films")
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => [])
+        .then((list) => {
+            setFilms(list)
+            for (const e of main.querySelectorAll("[data-live]"))
+                e.innerHTML = withAddresses(LIVE[e.dataset.live]())
+            PX.paint()
+            if ($("tb")) tab($("tb").querySelector("[aria-selected=true]").dataset.t)
         })
 }

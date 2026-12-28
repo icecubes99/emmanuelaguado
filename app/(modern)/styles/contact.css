@@ -82,6 +82,11 @@ form input:focus {
     font-size: 14px;
     letter-spacing: 0;
     font-weight: 400;
+    text-align: right;
+}
+.send span {
+    flex: none;
+    white-space: nowrap;
 }
 .card .send:hover {
     color: #fff;
